@@ -124,6 +124,15 @@
           "state": "revealed"
         }
       ]
+    },
+    {
+      "id": "weather-reader",
+      "name": "Weather Reader",
+      "region": "moonlit-ridge",
+      "icon": "guide",
+      "x": 185,
+      "y": 132,
+      "reveal": [{ "from": "S10", "state": "revealed" }]
     }
   ],
   "paths": [
@@ -195,6 +204,14 @@
           "state": "revealed"
         }
       ]
+    },
+    {
+      "id": "trail-engine-reader",
+      "kind": "trail",
+      "from": "storm-engine",
+      "to": "weather-reader",
+      "d": "M334 158C288 140 236 130 201 132",
+      "reveal": [{ "from": "S10", "state": "revealed" }]
     }
   ],
   "frontier": {
@@ -281,6 +298,15 @@
       "story": "Beyond a gate hidden in the sky, sparks power the Storm Engine for the observatory check.",
       "snapshot": "S09_DEVICE_POWERED",
       "snapshotAlt": "The actual S09 Moon Meadow Trail: Nova beside the fully powered purple Storm Engine, all three charge cells lit, Count 3 / 3 and mission complete."
+    },
+    {
+      "session": "S10",
+      "kind": "reveal",
+      "landmark": "weather-reader",
+      "headline": "landmark",
+      "story": "Beyond a gate hidden in the sky, the Weather Reader checks the engine's authored goal.",
+      "snapshot": "S10_READER_READY",
+      "snapshotAlt": "The actual S10 Moon Meadow Trail: Nova stands near the fully charged Storm Engine and Weather Reader after both threshold responses, with Responses 2 / 2 and M13 complete."
     }
   ]
 }

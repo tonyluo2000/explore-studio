@@ -104,6 +104,10 @@ S08_PACKAGE: Final = "lessons/sessions/s08/student/explorer-package"
 S08_GUARDIAN: Final = "cloud-gate:gate-guardian"
 S08_SWITCH: Final = "cloud-gate:sky-switch"
 S08_HEAR_GUARDIAN: Final = (("walk_to", 650, 275), ("press",), ("hold", 0.35))
+S10_PACKAGE: Final = "lessons/sessions/s10/student/explorer-package"
+S10_ENGINE: Final = "storm-observatory:storm-engine"
+S10_READER: Final = "storm-observatory:weather-reader"
+S10_ENTITIES: Final = (S10_ENGINE, S10_READER)
 
 #: The presentation runtime: everything between the task-card package files and
 #: the drawn frame, in groups an auditor can read. ``tests/test_journey_snapshots.py``
@@ -308,6 +312,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         must_show=(NOVA, PIXEL, LANTERN),
         must_not_show=(
             "storm-engine:storm-engine",
+            *S10_ENTITIES,
             S08_SWITCH,
             S08_GUARDIAN,
             "sky-lantern-switch:sky-lantern",
@@ -340,6 +345,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         must_show=(NOVA, PIXEL, S02_COMPASS, LANTERN),
         must_not_show=(
             "storm-engine:storm-engine",
+            *S10_ENTITIES,
             S08_SWITCH,
             S08_GUARDIAN,
             "sky-lantern-switch:sky-lantern",
@@ -377,6 +383,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         must_show=(NOVA, S03_COMPASS),
         must_not_show=(
             "storm-engine:storm-engine",
+            *S10_ENTITIES,
             S08_SWITCH,
             S08_GUARDIAN,
             "sky-lantern-switch:sky-lantern",
@@ -423,6 +430,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         must_show=(NOVA, LANTERN, GUIDE),
         must_not_show=(
             "storm-engine:storm-engine",
+            *S10_ENTITIES,
             S08_SWITCH,
             S08_GUARDIAN,
             "sky-lantern-switch:sky-lantern",
@@ -461,6 +469,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         must_show=(NOVA, LANTERN, S05_GUIDE),
         must_not_show=(
             "storm-engine:storm-engine",
+            *S10_ENTITIES,
             S08_SWITCH,
             S08_GUARDIAN,
             "sky-lantern-switch:sky-lantern",
@@ -521,6 +530,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         must_show=(NOVA, *S06_OBJECTS),
         must_not_show=(
             "storm-engine:storm-engine",
+            *S10_ENTITIES,
             S08_SWITCH,
             S08_GUARDIAN,
             "sky-lantern-switch:sky-lantern",
@@ -566,6 +576,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         must_show=(NOVA, "sky-lantern-switch:sky-lantern"),
         must_not_show=(
             "storm-engine:storm-engine",
+            *S10_ENTITIES,
             S08_SWITCH,
             S08_GUARDIAN,
             PIXEL,
@@ -610,6 +621,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         must_show=(NOVA, S08_SWITCH, S08_GUARDIAN),
         must_not_show=(
             "storm-engine:storm-engine",
+            *S10_ENTITIES,
             PIXEL,
             LANTERN,
             S02_COMPASS,
@@ -685,6 +697,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
             *S06_OBJECTS,
             S08_SWITCH,
             S08_GUARDIAN,
+            *S10_ENTITIES,
         ),
         moments=(
             Moment(
@@ -712,6 +725,113 @@ SESSIONS: Final[tuple[Session, ...]] = (
                         "Mission state: Complete",
                         PackageText(
                             "lessons/sessions/s09/student/explorer-package",
+                            "objects/storm-engine.yaml",
+                            "counter.when_goal_reached",
+                            joined=True,
+                        ),
+                    ),
+                ),
+            ),
+        ),
+    ),
+    Session(
+        session="S10",
+        mission_id="compare-a-counter-to-its-goal",
+        player=NOVA,
+        presentation=MOON_MEADOW,
+        must_show=(NOVA, *S10_ENTITIES),
+        must_not_show=(
+            PIXEL,
+            LANTERN,
+            S02_COMPASS,
+            S03_COMPASS,
+            GUIDE,
+            S05_GUIDE,
+            *S06_OBJECTS,
+            S08_SWITCH,
+            S08_GUARDIAN,
+            "storm-engine:storm-engine",
+        ),
+        moments=(
+            Moment(
+                name="S10_READER_READY",
+                kind=HERO,
+                slug="hero",
+                steps=(
+                    ("hold", 0.3),
+                    ("walk_to", 620, 300),
+                    ("press",),
+                    ("hold", 0.35),
+                    ("walk_to", 340, 340),
+                    ("press",),
+                    ("hold", 0.25),
+                    ("press",),
+                    ("hold", 0.25),
+                    ("press",),
+                    ("hold", 0.35),
+                    ("walk_to", 620, 300),
+                    ("press",),
+                    ("hold", 0.35),
+                ),
+                expect=Expect(
+                    target=S10_READER,
+                    visited=(S10_ENGINE,),
+                    complete=True,
+                    counter_counts=((S10_ENGINE, 3),),
+                    texts=(
+                        "Responses 2 / 2",
+                        "Mission state: Complete",
+                        "Weather Reader",
+                        PackageText(
+                            S10_PACKAGE,
+                            "character/weather-reader.yaml",
+                            "respond_to_counter.when_at_or_above_goal",
+                            joined=True,
+                        ),
+                    ),
+                ),
+            ),
+            Moment(
+                name="S10_READER_BELOW",
+                kind=LEARNING_MOMENT,
+                slug="reader-below",
+                steps=(("hold", 0.3), ("walk_to", 620, 300), ("press",), ("hold", 0.35)),
+                expect=Expect(
+                    target=S10_READER,
+                    counter_counts=((S10_ENGINE, 0),),
+                    texts=(
+                        "Responses 1 / 2",
+                        "Weather Reader",
+                        PackageText(
+                            S10_PACKAGE,
+                            "character/weather-reader.yaml",
+                            "respond_to_counter.when_below_goal",
+                            joined=True,
+                        ),
+                    ),
+                ),
+            ),
+            Moment(
+                name="S10_EXACT_GOAL",
+                kind=COMPLETE,
+                slug="exact-goal",
+                steps=(
+                    ("hold", 0.3),
+                    ("walk_to", 340, 340),
+                    ("press",),
+                    ("hold", 0.25),
+                    ("press",),
+                    ("hold", 0.25),
+                    ("press",),
+                    ("hold", 0.35),
+                ),
+                expect=Expect(
+                    target=S10_ENGINE,
+                    visited=(S10_ENGINE,),
+                    counter_counts=((S10_ENGINE, 3),),
+                    texts=(
+                        PackageText(
+                            S10_PACKAGE,
                             "objects/storm-engine.yaml",
                             "counter.when_goal_reached",
                             joined=True,

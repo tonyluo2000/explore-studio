@@ -146,6 +146,11 @@ def _verify(trail, row: Session, moment: Moment, command: TrailCommand) -> list[
         problems.append("the Moon Meadow backdrop was not drawn")
 
     presentation = TrailPresentation(row.mission_id, package_ids=package_ids)
+    # Later course profiles infer their trusted-art aliases from validated
+    # entity kinds. Mirror the real scene setup before auditing which entity
+    # owns each sprite; otherwise a correctly drawn authored-role sprite looks
+    # like unowned art to the capture verifier.
+    presentation.configure_entities(scene._objects, scene._npcs)
 
     def sheet(qualified_id: str) -> str | None:
         identity = presentation.sprite_identity(qualified_id)

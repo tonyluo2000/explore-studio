@@ -15,11 +15,11 @@ const base = process.env.QA_SITE_URL ?? "http://127.0.0.1:4177";
 const output = process.env.QA_OUTPUT_DIR;
 assert(output, "Set QA_OUTPUT_DIR to a screenshot/report folder outside the source tree");
 mkdirSync(output, { recursive: true });
-const published = Array.from({ length: 9 }, (_, i) => `s0${i + 1}`);
+const published = Array.from({ length: 10 }, (_, i) => `s${String(i + 1).padStart(2, "0")}`);
 const routes = ["/students/journey/", ...published.flatMap((id) => [
   `/students/slides/${id}/`, `/students/learn/${id}/`,
 ])];
-const screenshotRoutes = new Set(["/students/journey/", ...["s06", "s07", "s08", "s09"].flatMap((id) => [
+const screenshotRoutes = new Set(["/students/journey/", ...["s06", "s07", "s08", "s09", "s10"].flatMap((id) => [
   `/students/slides/${id}/`, `/students/learn/${id}/`,
 ])]);
 const browser = await chromium.launch({ executablePath: process.env.QA_BROWSER_PATH });
@@ -27,7 +27,7 @@ const results = [];
 const simulated = JSON.parse(execFileSync(process.execPath, [fileURLToPath(new URL("./python_journey_probe.mjs", import.meta.url))], {
   input: JSON.stringify({
     published: Array.from({ length: 30 }, (_, i) => `S${String(i + 1).padStart(2, "0")}`),
-    sessions: ["S08", "S09", "S20", "S30"],
+    sessions: ["S08", "S09", "S10", "S20", "S30"],
   }),
   encoding: "utf8",
 }));
@@ -82,7 +82,7 @@ try {
       const count = route.includes("journey") ? published.length : Number(route.match(/s(\d\d)/)[1]);
       const history = published.slice(0, count);
       assert.deepEqual(layout.ids, (route.includes("journey") || count <= 8 ? history : history.slice(-5)).map((id) => id.toUpperCase()));
-      assert.equal(layout.current, `S0${count}`);
+        assert.equal(layout.current, `S${String(count).padStart(2, "0")}`);
       assert(layout.currentText.includes("You are here"));
       assert.equal(layout.text.includes("Boolean state"), count >= 7);
       if (route.includes("journey")) {
@@ -125,7 +125,7 @@ try {
           await page.screenshot({ path, clip, fullPage: true });
         };
         if (route.includes("journey")) {
-          for (const [part, selector] of [["hero", ".journey-hero"], ["map", ".journey-map-section"], ["python", ".python-journey"], ["s06-card", "#stop-s06"], ["s07-card", "#stop-s07"], ["s08-card", "#stop-s08"], ["s09-card", "#stop-s09"]]) {
+          for (const [part, selector] of [["hero", ".journey-hero"], ["map", ".journey-map-section"], ["python", ".python-journey"], ["s06-card", "#stop-s06"], ["s07-card", "#stop-s07"], ["s08-card", "#stop-s08"], ["s09-card", "#stop-s09"], ["s10-card", "#stop-s10"]]) {
             await capture(selector, join(output, `${name}-${part}.png`));
           }
         } else {
@@ -139,7 +139,7 @@ try {
     }
     // Simulate later publication in memory only; never write future site pages.
     const styles = await page.locator('link[rel="stylesheet"]').evaluateAll((links) => links.map((link) => link.href));
-    for (const count of [8, 9, 20, 30]) {
+    for (const count of [8, 9, 10, 20, 30]) {
       const sid = `S${String(count).padStart(2, "0")}`;
       await page.setContent(`<!doctype html><html lang="en"><head><title>Compact history QA</title>${styles.map((href) => `<link rel="stylesheet" href="${href}">`).join("")}</head><body><main class="section">${simulated.compact[sid]}</main></body></html>`);
       const panel = page.locator(".python-journey");
