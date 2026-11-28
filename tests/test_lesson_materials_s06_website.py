@@ -52,12 +52,12 @@ def _js_string(source: str, key: str) -> str:
     return match.group(1)
 
 
-def test_s06_remains_published_with_s09() -> None:
-    assert _published() == ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09"]
+def test_s06_remains_published_with_s10() -> None:
+    assert _published() == ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10"]
     assert SLIDES.is_file()
     assert re.findall(r'^\s+id: "(S\d\d)"', _read(LEARN), re.MULTILINE) == _published()
-    assert not (WEBSITE / "app" / "students" / "slides" / "s10").exists()
-    assert not (WEBSITE / "public" / "journey" / "s10").exists()
+    assert (WEBSITE / "app" / "students" / "slides" / "s10" / "page.tsx").is_file()
+    assert (WEBSITE / "public" / "journey" / "s10" / "hero.webp").is_file()
 
 
 def test_s06_title_date_and_next_session_are_calendar_derived() -> None:
