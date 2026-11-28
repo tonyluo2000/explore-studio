@@ -1,4 +1,4 @@
-"""S09 publication, truthful Python exercise, and public S10 boundary."""
+"""S09 remains frozen and session-local after the S10 publication."""
 
 import os
 import re
@@ -18,7 +18,7 @@ SLIDES = WEB / "app/students/slides/s09/page.tsx"
 
 
 def test_publication_command_and_teaching_sequence():
-    assert published_sessions() == tuple(f"S{i:02}" for i in range(1, 10))
+    assert published_sessions() == tuple(f"S{i:02}" for i in range(1, 11))
     slides = SLIDES.read_text()
     command = canonical_command("S09")
     assert command.mission_id == "count-object-interactions"
@@ -48,9 +48,9 @@ def test_publication_command_and_teaching_sequence():
     ):
         assert term.lower() in slides.lower(), term
     assert slides.count("heading:") == 21  # type plus twenty slides
-    assert not (WEB / "app/students/slides/s10").exists()
-    assert not (WEB / "public/journey/s10").exists()
-    assert "S10" not in SESSIONS_BY_ID
+    assert (WEB / "app/students/slides/s10/page.tsx").is_file()
+    assert (WEB / "public/journey/s10/hero.webp").is_file()
+    assert "S10" in SESSIONS_BY_ID
 
 
 def test_worked_assertion_and_off_by_one_are_executable():
@@ -70,7 +70,7 @@ def test_worked_assertion_and_off_by_one_are_executable():
 
 def test_s09_histories_are_bounded_and_previous_contexts_frozen():
     result = probe(sessions=["S06", "S07", "S08", "S09", "S10"])
-    assert result["current"]["id"] == "S09"
+    assert result["current"]["id"] == "S10"
     html = result["compact"]["S09"]
     assert re.findall(r'data-python-step="([^"]+)"', html) == ["S05", "S06", "S07", "S08", "S09"]
     assert "+ 4 earlier Python steps" in visible(html)
@@ -78,8 +78,8 @@ def test_s09_histories_are_bounded_and_previous_contexts_frozen():
     previous = probe(published=[f"S{i:02}" for i in range(1, 9)], sessions=["S06", "S07", "S08"])
     for sid in ("S06", "S07", "S08"):
         assert result["compact"][sid] == previous["compact"][sid]
-    assert result["compact"]["S10"] == ""
-    assert len(re.findall(r"data-python-step=", result["full"])) == 9
+    assert result["compact"]["S10"]
+    assert len(re.findall(r"data-python-step=", result["full"])) == 10
 
 
 @pytest.mark.skipif(not os.environ.get("JOURNEY_SITE_OUT"), reason="needs fresh website export")
@@ -89,15 +89,15 @@ def test_public_html_rsc_metadata_and_javascript_exclude_future_details():
         html = (out / f"students/{route}/s09/index.html").read_text()
         assert 'data-python-current="S09"' in html
         assert "9 / 30" in visible(html)
-        assert not (out / f"students/{route}/s10").exists()
+        assert (out / f"students/{route}/s10/index.html").is_file()
     forbidden = [
-        "Comparisons and assertions",
-        source_steps()["S10"]["capability"],
-        "respond_to_counter",
-        "when_at_or_above_goal",
-        "/journey/s10/",
-        "/students/slides/s10/",
-        "/students/learn/s10/",
+        "Boolean AND",
+        source_steps()["S11"]["capability"],
+        "truth tables",
+        "two Boolean parameters",
+        "/journey/s11/",
+        "/students/slides/s11/",
+        "/students/learn/s11/",
     ]
     for path in out.rglob("*"):
         if path.suffix not in (".html", ".txt", ".js", ".json"):

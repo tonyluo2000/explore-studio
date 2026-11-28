@@ -358,6 +358,7 @@ def test_s01_row_states_the_moon_meadow_arrival_contract() -> None:
         journey.FERN,
         journey.FOUNTAIN,
         "sky-lantern-switch:sky-lantern",
+        *journey.S10_ENTITIES,
     }
     assert [moment.kind for moment in S01.moments] == [HERO]
     # The world, not completion: no prompt, nothing visited, not complete.
@@ -393,7 +394,7 @@ def test_harness_refuses_deferred_and_unpublished_sessions(
     with pytest.raises(CaptureError, match="S01 is deferred"):
         publish(["S01"])
     with pytest.raises(CaptureError, match="not published"):
-        publish(["S10"])
+        publish(["S11"])
 
 
 # ---------------------------------------------------------------------------
@@ -439,6 +440,11 @@ def test_published_snapshot_set_is_the_reviewed_one() -> None:
         "S07": [(HERO, "S07_LANTERN_ON")],
         "S08": [(HERO, "S08_GUARDIAN_ON"), ("LEARNING_MOMENT", "S08_GUARDIAN_OFF")],
         "S09": [(HERO, "S09_DEVICE_POWERED")],
+        "S10": [
+            (HERO, "S10_READER_READY"),
+            ("LEARNING_MOMENT", "S10_READER_BELOW"),
+            ("COMPLETE", "S10_EXACT_GOAL"),
+        ],
     }
 
 

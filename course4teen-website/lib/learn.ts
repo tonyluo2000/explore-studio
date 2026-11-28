@@ -752,6 +752,63 @@ assert count == goal`,
       "Explain why the assertion protects the expected count, and which state belongs to local Python, YAML, and Trail.",
     ],
   },
+  {
+    id: "S10",
+    concepts: [
+      { term: "function", meaning: "A named block of code that can receive inputs and produce a result." },
+      { term: "return", meaning: "Sends a value back to the code that called the function." },
+      { term: ">=", meaning: "Means greater than or equal to. Equality is included, so the exact goal is True." },
+      { term: "boundary case", meaning: "A value at or immediately beside the point where a rule changes result." },
+      { term: "assertion", meaning: "Executable evidence that a result matches the value you expected." },
+    ],
+    code: `def at_goal(count, goal):
+    return count >= goal
+
+
+goal = 3
+print(at_goal(goal - 1, goal))
+print(at_goal(goal, goal))
+print(at_goal(goal + 1, goal))
+
+assert at_goal(goal - 1, goal) is False
+assert at_goal(goal, goal) is True
+assert at_goal(goal + 1, goal) is True`,
+    runCommand: "python lessons/sessions/s10/student/starter.py",
+    output: `False
+True
+True`,
+    meanings: [
+      { term: "def at_goal(count, goal):", meaning: "Defines a function with the current count and the target goal as inputs." },
+      { term: "return count >= goal", meaning: "Returns True when count is equal to or greater than goal; otherwise it returns False." },
+      { term: "goal - 1", meaning: "One below the boundary. For goal 3, count 2 returns False." },
+      { term: "goal", meaning: "The exact boundary. For goal 3, count 3 returns True because >= includes equality." },
+      { term: "goal + 1", meaning: "One above the boundary. For goal 3, count 4 returns True." },
+    ],
+    why: [
+      "Predict all three results before revealing or running the comparison. That makes the program a test of your reasoning instead of a source of answers.",
+      "Threshold checks appear in battery meters, scores, inventory levels, ages, temperatures, and many other programs. The exact boundary decides whether just enough counts.",
+      "Three assertions preserve evidence for below, exact, and above the goal. A passing assertion is silent; a false assertion raises AssertionError.",
+      "Local Python models the rule. Declarative YAML links the Weather Reader to the same-package counter and stores its two responses. Trail owns the fresh interaction state and evaluates the counter's authored goal; it never runs this Python file.",
+    ],
+    debugged: {
+      broken: "return count > goal",
+      error: "The exact-goal assertion fails: at_goal(3, 3) returns False.",
+      explanation: "> excludes equality. The below-goal and above-goal cases still agree with their assertions, so the exact-goal case is the evidence that exposes this boundary bug.",
+      fixed: "return count >= goal",
+    },
+    keyWords: [
+      { term: "comparison", meaning: "An expression such as count >= goal that evaluates to True or False." },
+      { term: "Boolean", meaning: "One of the two values True and False." },
+      { term: "boundary", meaning: "The exact point where the result changes from False to True." },
+      { term: "assert", meaning: "Checks an expected result and raises AssertionError when the check is false." },
+    ],
+    tryIt: [
+      "Before changing the starter, write and explain predictions for goal - 1, goal, and goal + 1. Then reveal >= and compare the three printed results with your predictions.",
+      "Add all three assertions. Temporarily change >= to >, identify why only the exact-goal assertion fails, then restore >= and rerun.",
+      "Validate and launch the task-card Trail. Speak to the Weather Reader below goal, charge the Storm Engine to exactly 3, and speak again. Record both responses and Responses 2 / 2.",
+      "Explain which evidence belongs to Python, which values are declarative YAML, and which count exists only in this fresh Trail run.",
+    ],
+  },
 ];
 
 export const sessionsWithNotes = learnSessions.map((session) => session.id);
