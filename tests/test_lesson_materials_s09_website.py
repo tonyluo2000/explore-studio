@@ -18,7 +18,7 @@ SLIDES = WEB / "app/students/slides/s09/page.tsx"
 
 
 def test_publication_command_and_teaching_sequence():
-    assert published_sessions() == tuple(f"S{i:02}" for i in range(1, 11))
+    assert published_sessions() == tuple(f"S{i:02}" for i in range(1, 12))
     slides = SLIDES.read_text()
     command = canonical_command("S09")
     assert command.mission_id == "count-object-interactions"
@@ -70,7 +70,7 @@ def test_worked_assertion_and_off_by_one_are_executable():
 
 def test_s09_histories_are_bounded_and_previous_contexts_frozen():
     result = probe(sessions=["S06", "S07", "S08", "S09", "S10"])
-    assert result["current"]["id"] == "S10"
+    assert result["current"]["id"] == "S11"
     html = result["compact"]["S09"]
     assert re.findall(r'data-python-step="([^"]+)"', html) == ["S05", "S06", "S07", "S08", "S09"]
     assert "+ 4 earlier Python steps" in visible(html)
@@ -79,7 +79,7 @@ def test_s09_histories_are_bounded_and_previous_contexts_frozen():
     for sid in ("S06", "S07", "S08"):
         assert result["compact"][sid] == previous["compact"][sid]
     assert result["compact"]["S10"]
-    assert len(re.findall(r"data-python-step=", result["full"])) == 10
+    assert len(re.findall(r"data-python-step=", result["full"])) == 11
 
 
 @pytest.mark.skipif(not os.environ.get("JOURNEY_SITE_OUT"), reason="needs fresh website export")
@@ -91,13 +91,12 @@ def test_public_html_rsc_metadata_and_javascript_exclude_future_details():
         assert "9 / 30" in visible(html)
         assert (out / f"students/{route}/s10/index.html").is_file()
     forbidden = [
-        "Boolean AND",
-        source_steps()["S11"]["capability"],
-        "truth tables",
-        "two Boolean parameters",
-        "/journey/s11/",
-        "/students/slides/s11/",
-        "/students/learn/s11/",
+        "Boolean OR",
+        source_steps()["S12"]["capability"],
+        "contrasting AND vs OR",
+        "/journey/s12/",
+        "/students/slides/s12/",
+        "/students/learn/s12/",
     ]
     for path in out.rglob("*"):
         if path.suffix not in (".html", ".txt", ".js", ".json"):

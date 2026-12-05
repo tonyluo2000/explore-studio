@@ -103,12 +103,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:8b99e4f419ffba2bad4e08b7f92e4816250858af275a52d48bde26464f8e1e06",
+      "presentationFingerprint": "sha256:32382576f08b029cadf6dcb3c952c61988f7f1cd89f26d71abf7a47806c6687a",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "0c842405a3b976f419196e5a11b3bcc9f83b02c268222a288238acedbeb547c8",
-        "captureRecipe": "bdfcd8359ac69dc0588f580c7b90962cd9a322c17f8345f28a8f29608aec270e",
-        "captureImplementation": "0df271e7e9b620c63043345f8a656e69fd33fa09f6d4fb249fb12bed74949a8f"
+        "captureRecipe": "a0b06899a30a00a981293f8c182cbaf85d5306fb345caf6ebd6dcce4d9b2340b",
+        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
       },
       "sourceRgbSha256": "7aed2bd8fa53ecb851de1370b8338be1712bb410a2ad662a7f05b8e640b3453b",
       "images": {
@@ -153,12 +153,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:15158227800d3fde8f79be10b62b2d8c126b17e0e035077a9da6be297ed5519a",
+      "presentationFingerprint": "sha256:c9662cfe890098579dc107574313784ada1576ceec051331cb2438f7266dc1da",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "b7f6a383052df4755aae18e1691cc5fb345f100a29b2b49f6c581b5c739217d4",
-        "captureRecipe": "9d9ae77bfcb3811e507ccca60152a64a410bdb9c1aa413f39517a2aa058315b2",
-        "captureImplementation": "0df271e7e9b620c63043345f8a656e69fd33fa09f6d4fb249fb12bed74949a8f"
+        "captureRecipe": "d293c3fb28219ea7e910bbec03af67767902c6a2051e5e9c274a81e57647539d",
+        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
       },
       "sourceRgbSha256": "f2a982b92f93ca14d4434de63471ff77c5333cfd1299ade48ceb8b746d394e8b",
       "images": {
@@ -211,12 +211,12 @@
         }
       },
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:c8d4690665ea255da4c18a2ecea8de8b5d1750f35c5d5167c19389953cacca6f",
+      "presentationFingerprint": "sha256:10b939b8e9de91ca235b2e52d940804cb1142d56047e5e38c5a7c5947c91df77",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "b7f6a383052df4755aae18e1691cc5fb345f100a29b2b49f6c581b5c739217d4",
-        "captureRecipe": "63f635122656995eaaebfd62e3bf4e203fbef0a854c298396fd38f11da03872f",
-        "captureImplementation": "0df271e7e9b620c63043345f8a656e69fd33fa09f6d4fb249fb12bed74949a8f"
+        "captureRecipe": "77195ebeb33949592115b89bde50515490bb85d01a07ff0dee7be523343a65fa",
+        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
       },
       "sourceRgbSha256": "6700154d9667ddab9e6d5b1878501b12ad0f453ba18e382c57645442c40f8342",
       "images": {
@@ -259,12 +259,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:6ee67fd1d4c491789c23501a9304fde62d1ca95568f3d3f833ec1a7104599dc7",
+      "presentationFingerprint": "sha256:5fe7289afec4c36fb07a70c24abff6f9205629b0b6cf25b4c308aa8010c81850",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "5b4a25fe9cce945da489f7cd80dd9b57d439c3b8ee8c2405d1156435ef385d25",
-        "captureRecipe": "ea3b77dbb2734dcf6268c80a421d81a87a78b6d4bb34570fa3e7d4bb94d394c7",
-        "captureImplementation": "0df271e7e9b620c63043345f8a656e69fd33fa09f6d4fb249fb12bed74949a8f"
+        "captureRecipe": "2d6e82afd0edb1b3a054b2bc4cea92b644d7f5748f421cfd2191cdcadc82ac63",
+        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
       },
       "sourceRgbSha256": "8a781048fef91c8e0cf1e52802537d97e3370ae9fbd2cc2203e60d423f3847b5",
       "images": {
@@ -307,12 +307,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:dd669eb39efaba941d39f3c008ce2435f8251c81a7d0dd3ea69355b22ad0f11b",
+      "presentationFingerprint": "sha256:34496edc191b3507a929506639a3f6b10d9b3d6df5a3fd388bd6ab4e187f8356",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "5b4a25fe9cce945da489f7cd80dd9b57d439c3b8ee8c2405d1156435ef385d25",
-        "captureRecipe": "fb80e976da788830818c722492dfc9abd50da45f07faf35503c4848a711fa4f2",
-        "captureImplementation": "0df271e7e9b620c63043345f8a656e69fd33fa09f6d4fb249fb12bed74949a8f"
+        "captureRecipe": "9d5e7b7efa55b073c0bdbaa07283ef8d547c30bf385a4b2f783c5235ef8245f6",
+        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
       },
       "sourceRgbSha256": "64ac64822cfdf68ca7378b182a634479a19eb31343506aa6131fe25a30114b8a",
       "images": {
@@ -356,12 +356,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:7777f39047c15f4d21fdfbd0c336c97955b72da2e137a64498fcea9331c11446",
+      "presentationFingerprint": "sha256:42c6543f3a2da3f4730e9cf868a8d34c408f4535603e1bc268a0b0f468b3e6d4",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "4c3f6d5d410b03c1c91aacb7a85bd7a8a1f487e95bf497a55a6b40a70a593e8d",
-        "captureRecipe": "5254b9ea06745183e120dea9a0a7f6812d133e154b17d452b46aa29785b041ce",
-        "captureImplementation": "0df271e7e9b620c63043345f8a656e69fd33fa09f6d4fb249fb12bed74949a8f"
+        "captureRecipe": "463908b5f02c8ec0045511f864bd355129001a60d8eb70c2510e7acc4c6e205f",
+        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
       },
       "sourceRgbSha256": "e219db32b2c14e9b7492ab26d52d3cf65ade3898471c728693b26642123eca1f",
       "images": {
@@ -405,12 +405,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:31d3d45d5ee2bab8e2a1e01c1e97e0e19bd4348d2d39bbcb5e15cf331ed9a37f",
+      "presentationFingerprint": "sha256:fd56a91e49c436a3d35cdf7e544d55e122ce170242d8a2ec39aa3cb35f4f65e1",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "55644a07677758dfaf3278d35e06f9671ddb833e77eb11f770f3660812f58893",
-        "captureRecipe": "c5dc0873b20a080eeb8a85776a667a3dd943ac347e2698ff12d3894d38316d13",
-        "captureImplementation": "0df271e7e9b620c63043345f8a656e69fd33fa09f6d4fb249fb12bed74949a8f"
+        "captureRecipe": "1ef7a196b2521ad3fae91acc3007c5d7fd4013fc5cae0c775d650415f75217e5",
+        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
       },
       "sourceRgbSha256": "775bd9da3f37b2c2178f0413b87a5f243bdf01cf7913c3e9e771012ba901dd75",
       "images": {
@@ -453,12 +453,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:cb148a8b899a59691e6c38c54079e896509a0c291c018d005b7eed652f213312",
+      "presentationFingerprint": "sha256:6662cf86cf011e4dae16d5e44fbff5967843580f6e7e76cd99b156d0a44faa3a",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "68153f5b4b1e6e707bd45a132742cb0d81a74edc1d2e142d2bda957a6af23cc6",
-        "captureRecipe": "ba33706b0d0590eb600c892197149971fc65677350a84b4314a5ed45a5ed4e85",
-        "captureImplementation": "0df271e7e9b620c63043345f8a656e69fd33fa09f6d4fb249fb12bed74949a8f"
+        "captureRecipe": "2f0ef03b7aaca995207de336453f73c73596a4eb29bf3e7daf23e9182b89e1b7",
+        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
       },
       "sourceRgbSha256": "d8d3afcc8de5fc9f7a442c31eaf5c9a4962315ba50ea3d6e3a3f4706a273b10f",
       "images": {
@@ -501,12 +501,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:27904d0e0f2c98cd0631e500aeabe60adc33b2a9528893a29baf23595a493193",
+      "presentationFingerprint": "sha256:d69b486783adcc0bac7393b48521891cb47e0262e68d97a2ed0eb271d3b52efd",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "05c571b5cff2d170ea2176dfd2bc8e9193f9f785e953238db65e8fb06b478f08",
-        "captureRecipe": "1de3e00f307deb15a7ac1c170abb58577ecef450a2188eca4a641c190bdf88ac",
-        "captureImplementation": "0df271e7e9b620c63043345f8a656e69fd33fa09f6d4fb249fb12bed74949a8f"
+        "captureRecipe": "9830df985cc8c5976fff0daadd523034e609f30c89717ad34070e63828215e58",
+        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
       },
       "sourceRgbSha256": "4f842b864fdf7cf5ad0ae66c1c3de27c27592290a31e135662ef9bc57b281d0a",
       "images": {
@@ -549,12 +549,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:c5fd41dcfcd945634f8838a0c3c17597319db516a70acf5f373f8618f8f6de3f",
+      "presentationFingerprint": "sha256:738697431b27520ae08e79358a5f05b7367c9b7b0578c149cdf21535701939ee",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "7596f8606f996d7743db097055030ee123a3ef58e4e9a2f05e53293fb4361f72",
-        "captureRecipe": "f5554be1ac39a3e7c22733d2495cb893702b96686ec41cc13e962181f8aba689",
-        "captureImplementation": "0df271e7e9b620c63043345f8a656e69fd33fa09f6d4fb249fb12bed74949a8f"
+        "captureRecipe": "bc96949a308858c92eb8cd20e277b393b2cb60c04a966844c118eee84ee2fd1a",
+        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
       },
       "sourceRgbSha256": "6a2546cc4d3360fa834287d4826687117472d74f6e061a86d7b80c9716207ab7",
       "images": {
@@ -597,12 +597,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:d3fb6b0012bdf2f8d4c06ac821e23271003627c7d1708c9a229c6833010fd681",
+      "presentationFingerprint": "sha256:f27100307efd72d8607b2232c906ef1bd440f8c8f9bf5c637ddb6ac0e0ffdef0",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "7596f8606f996d7743db097055030ee123a3ef58e4e9a2f05e53293fb4361f72",
-        "captureRecipe": "5c9f1c6091e21de9556d888a9e9487fb7cb72f6a0f5b837b1e29a9aac0a6c897",
-        "captureImplementation": "0df271e7e9b620c63043345f8a656e69fd33fa09f6d4fb249fb12bed74949a8f"
+        "captureRecipe": "ed13cc8f29167c3bf72764573a734a87eb6f229bc16858a4449a277ca4503eaa",
+        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
       },
       "sourceRgbSha256": "0c5e71339d93ec6efbad446cc64763d9341d5d68fff14c7435c41fd2b2a54f32",
       "images": {
@@ -645,12 +645,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:4fb58c357f012df52c17d43527025a06bbd5734d5d2051710a3e13c862d62824",
+      "presentationFingerprint": "sha256:8aad1d44f958c6d34a818c6be8b89de9c5024cf2034aa680f6730d40dd2b5a85",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "e61e0d987eef74e72e7d19e16d7f5fb12e0d832ea904030f0229261790c78a4c",
-        "captureRecipe": "f984355b1e8a4fefb110a0432a716bc90ca20aec30618c4f6a0e0cf67fed6994",
-        "captureImplementation": "0df271e7e9b620c63043345f8a656e69fd33fa09f6d4fb249fb12bed74949a8f"
+        "captureRecipe": "4030abc8b611f072735511b2c47b1cd123c5b11f13d695e3c91bb65ee9b26f27",
+        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
       },
       "sourceRgbSha256": "12f8c433a484c9c577c0900c32c9b1066a0168afa83d07b0036f115a2919c28e",
       "images": {
@@ -693,12 +693,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:64e8d3fc64f88c0435d9784ea771ce16a62856b6f8936eebc7bcadcc793095bf",
+      "presentationFingerprint": "sha256:77b23b3813d279e0700e1e70ecff7f6511d5b3b0954ebd2950d4f41dee4fa32a",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "6367cfe4f8cb3fa69950c7710e000025f3f3bcc055d410ae04752ce1e19a5b41",
-        "captureRecipe": "79dae8e0c0dfc723c8452c6bbbc672119870c7ad4ce67ce10a0932bd486c7b3b",
-        "captureImplementation": "0df271e7e9b620c63043345f8a656e69fd33fa09f6d4fb249fb12bed74949a8f"
+        "captureRecipe": "86c9f0342f4d828d4d9fc79910f91e06c14722ed056b1acf04364dc15022da41",
+        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
       },
       "sourceRgbSha256": "4e2aaed440507393cd780bd1c2cf73d76fd79d10dad4301cf9986584e2bb8558",
       "images": {
@@ -741,12 +741,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:63b80411f2a7a4ee0efd68095f84ca1a8cae5986215973d9904761d0dc66a1e7",
+      "presentationFingerprint": "sha256:6a3c9eda33c8e0d3e70e8281e389b16d6ef51d7940275ed1036871eaa1978171",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "6367cfe4f8cb3fa69950c7710e000025f3f3bcc055d410ae04752ce1e19a5b41",
-        "captureRecipe": "a4653c8ccc9651d5e7df9901a92b287ab3415942ce3b95787f5f12f82821b036",
-        "captureImplementation": "0df271e7e9b620c63043345f8a656e69fd33fa09f6d4fb249fb12bed74949a8f"
+        "captureRecipe": "e854c9b12ecf6d5709c8965d8ffb08db3f10c83e9d4da2c035987bc2cbe241b4",
+        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
       },
       "sourceRgbSha256": "4c2fb4741fc9d9a52a04ab3897d67d290a343c7a06cbdb64609bff051c0a0a22",
       "images": {
@@ -789,12 +789,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:e4dea18bd4b01114430c74cfd5aafadf0db93ddcb54625f179b13bb25e60675a",
+      "presentationFingerprint": "sha256:ce4d23b932f26c09187db48fa4b82ebbcb187264cd200a487e5544b4e1e2bdcd",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "6367cfe4f8cb3fa69950c7710e000025f3f3bcc055d410ae04752ce1e19a5b41",
-        "captureRecipe": "1c11c3c3d54af56d915b699e3030cf159ff3d3b053038be32ce843bc66fd4f78",
-        "captureImplementation": "0df271e7e9b620c63043345f8a656e69fd33fa09f6d4fb249fb12bed74949a8f"
+        "captureRecipe": "961d1fb835087a81991e76a0bd55cc9c54c52b0bb01e5f94e53180ccb456ce98",
+        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
       },
       "sourceRgbSha256": "8c8852b2efcfc906ea1939cebf0f452d7edae09f0bce7c43bb85613feb36c1a4",
       "images": {
@@ -823,6 +823,102 @@
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S10"
+    },
+    {
+      "session": "S11",
+      "moment": "S11_VAULT_OPEN",
+      "kind": "HERO",
+      "missionId": "require-all-switches-on",
+      "packages": [
+        "examples/explorer-packages/nova-character",
+        "lessons/sessions/s11/student/explorer-package"
+      ],
+      "player": "nova-character:nova",
+      "presentation": "moon-meadow",
+      "fixture": null,
+      "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
+      "presentationFingerprint": "sha256:e78453b51042471b656150746d4b6cc1097f79800e136b71be06c7f8d3ceebd6",
+      "fingerprintParts": {
+        "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
+        "packages": "75d8c37338eaba52f91f3e016fcb0475acd9fdc564fe2caa291c8ab0a5e8cbc3",
+        "captureRecipe": "af0f1f5d3954bd19d52843e2b056deafcbf6b825ac9018e2b0f72aa6a76d2682",
+        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+      },
+      "sourceRgbSha256": "57a972db935cd5c43e1a46c3de02a55f62aac7df2f54a19841258a5dec941fe0",
+      "images": {
+        "960": {
+          "src": "/journey/s11/hero.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 99568,
+          "sha256": "7632edb857c966c40669a05ddd5ec13a4ccc495e260f95ca169d62ca77906081"
+        },
+        "480": {
+          "src": "/journey/s11/hero-480.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 36934,
+          "sha256": "32ce695f3422fdc7112e27935543141df5e68d313ddfcc37e42202d3844f937b"
+        }
+      },
+      "toolchain": {
+        "python": "3.13.7",
+        "pygame": "2.6.1",
+        "sdl": "2.28.4",
+        "sdlTtf": "2.20.1",
+        "pillow": "11.2.1",
+        "libwebp": "1.5.0",
+        "platform": "darwin-arm64"
+      },
+      "captureCommand": "python scripts/capture_journey_snapshots.py --session S11"
+    },
+    {
+      "session": "S11",
+      "moment": "S11_VAULT_LOCKED",
+      "kind": "LEARNING_MOMENT",
+      "missionId": "require-all-switches-on",
+      "packages": [
+        "examples/explorer-packages/nova-character",
+        "lessons/sessions/s11/student/explorer-package"
+      ],
+      "player": "nova-character:nova",
+      "presentation": "moon-meadow",
+      "fixture": null,
+      "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
+      "presentationFingerprint": "sha256:919fefba6c292542c8f51a8994e8252b20a40b0cc270b0de0e133dab491fa588",
+      "fingerprintParts": {
+        "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
+        "packages": "75d8c37338eaba52f91f3e016fcb0475acd9fdc564fe2caa291c8ab0a5e8cbc3",
+        "captureRecipe": "3e48c5ec53ff573f1e1a3ed9ed469a83b1267589ae5f45b106538b957abdcc1e",
+        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+      },
+      "sourceRgbSha256": "299c219c52e54bf9c86f6eaf4c59515a08e00e28f7fd901dc35c44a3be618aa9",
+      "images": {
+        "960": {
+          "src": "/journey/s11/vault-locked.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 93502,
+          "sha256": "cd29642d17e3924f6e8413cd71690ec45281ff8b89fafdebcbc7318ffe6b1d7e"
+        },
+        "480": {
+          "src": "/journey/s11/vault-locked-480.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 34056,
+          "sha256": "41fcf87688de3c96b0ae61d24d3ef5ea3fe7c7c7479d45f13a9ccccf391983aa"
+        }
+      },
+      "toolchain": {
+        "python": "3.13.7",
+        "pygame": "2.6.1",
+        "sdl": "2.28.4",
+        "sdlTtf": "2.20.1",
+        "pillow": "11.2.1",
+        "libwebp": "1.5.0",
+        "platform": "darwin-arm64"
+      },
+      "captureCommand": "python scripts/capture_journey_snapshots.py --session S11"
     }
   ]
 }

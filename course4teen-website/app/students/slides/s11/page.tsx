@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import SiteHeader from "../../../components/SiteHeader";
 import SiteFooter from "../../../components/SiteFooter";
+import JourneyContext from "../../../components/JourneyContext";
 import PythonJourney from "../../../components/PythonJourney";
 import { classSessions, formatSessionDate } from "../../../../lib/calendar";
 
@@ -28,28 +29,28 @@ const slides: { heading: string; body: ReactNode }[] = [
   },
   {
     heading: "Predict before running",
-    body: <><p>Complete all four cases first. Do not run the starter yet.</p><pre className="slide-code"><code>{`False, False → ______
+    body: <><p>Complete all four cases first. Do not run the starter yet.</p><pre tabIndex={0} className="slide-code"><code>{`False, False → ______
 False, True  → ______
 True, False  → ______
 True, True   → ______`}</code></pre></>,
   },
   {
     heading: "The starter has a deliberate bug",
-    body: <><pre className="slide-code"><code>{`def both_keys(first_on, second_on):
+    body: <><pre tabIndex={0} className="slide-code"><code>{`def both_keys(first_on, second_on):
     return first_on`}</code></pre><p>This ignores the second key. Compare its output with your predictions.</p></>,
   },
   {
     heading: "Run all four cases",
-    body: <><pre className="slide-code"><code>python lessons/sessions/s11/student/starter.py</code></pre><p>Find the first case where observed output disagrees with your truth-table prediction.</p></>,
+    body: <><pre tabIndex={0} className="slide-code"><code>python lessons/sessions/s11/student/starter.py</code></pre><p>Find the first case where observed output disagrees with your truth-table prediction.</p></>,
   },
   {
     heading: "Repair with AND",
-    body: <><pre className="slide-code"><code>{`def both_keys(first_on, second_on):
+    body: <><pre tabIndex={0} className="slide-code"><code>{`def both_keys(first_on, second_on):
     return first_on and second_on`}</code></pre><p><code>and</code> is True only when both inputs are True.</p></>,
   },
   {
     heading: "Expected repaired output",
-    body: <pre className="slide-code slide-output"><code>{`False
+    body: <pre tabIndex={0} className="slide-code slide-output"><code>{`False
 False
 False
 True`}</code></pre>,
@@ -64,11 +65,11 @@ True`}</code></pre>,
   },
   {
     heading: "Validate the S11 package",
-    body: <pre className="slide-code"><code>{validationCommand}</code></pre>,
+    body: <pre tabIndex={0} className="slide-code"><code>{validationCommand}</code></pre>,
   },
   {
     heading: "Launch the Twin Star Vault Trail",
-    body: <><pre className="slide-code"><code>{trailCommand}</code></pre><p>Run the one-line command from the Course Kit folder.</p></>,
+    body: <><pre tabIndex={0} className="slide-code"><code>{trailCommand}</code></pre><p>Run the one-line command from the Course Kit folder.</p></>,
   },
   {
     heading: "Show the fallback branch",
@@ -101,7 +102,9 @@ export default function S11SlidesPage() {
         <p className="kicker">{session.id} &middot; {formatSessionDate(session.date)}</p>
         <h1>{session.title}</h1>
         <p className="calendar-lede">Predict all four Boolean cases, repair a two-key rule with <code>and</code>, and unlock the Twin Star Vault.</p>
+        <p className="calendar-lede"><Link className="text-link" href="/students/learn/s11/">Review the S11 Python notes</Link></p>
         <div className="journey-companions">
+          <JourneyContext session={session.id} />
           <PythonJourney session={session.id} mode="compact" />
         </div>
       </section>

@@ -40,7 +40,7 @@ export async function generateMetadata({
 
 function MeaningTable({ caption, rows, codeTerms }: { caption: string; rows: TermMeaning[]; codeTerms: boolean }) {
   return (
-    <div className="slide-map-wrap">
+    <div tabIndex={0} className="slide-map-wrap">
       <table className="slide-map">
         <caption className="slide-map-caption">{caption}</caption>
         <tbody>
@@ -114,15 +114,15 @@ export default async function LearnPage({ params }: { params: Promise<Params> })
             <p className="kicker">2 &middot; Code we wrote</p>
             <h2>The code</h2>
             <div className="slide-body">
-              <pre className="slide-code"><code>{learning.code}</code></pre>
+              <pre tabIndex={0} className="slide-code"><code>{learning.code}</code></pre>
               {learning.runCommand ? (
                 <>
                   <p>Run it from the course folder:</p>
-                  <pre className="slide-code"><code>{learning.runCommand}</code></pre>
+                  <pre tabIndex={0} className="slide-code"><code>{learning.runCommand}</code></pre>
                 </>
               ) : null}
               <p>Output:</p>
-              <pre className="slide-code slide-output"><code>{learning.output}</code></pre>
+              <pre tabIndex={0} className="slide-code slide-output"><code>{learning.output}</code></pre>
             </div>
           </article>
 
@@ -148,11 +148,11 @@ export default async function LearnPage({ params }: { params: Promise<Params> })
             <p className="kicker">5 &middot; What we debugged</p>
             <h2>A bug worth understanding</h2>
             <div className="slide-body">
-              <pre className="slide-code"><code>{learning.debugged.broken}</code></pre>
-              <pre className="slide-code slide-output"><code>{learning.debugged.error}</code></pre>
+              <pre tabIndex={0} className="slide-code"><code>{learning.debugged.broken}</code></pre>
+              <pre tabIndex={0} className="slide-code slide-output"><code>{learning.debugged.error}</code></pre>
               <p>{learning.debugged.explanation}</p>
               <p>Fixed:</p>
-              <pre className="slide-code"><code>{learning.debugged.fixed}</code></pre>
+              <pre tabIndex={0} className="slide-code"><code>{learning.debugged.fixed}</code></pre>
             </div>
           </article>
 

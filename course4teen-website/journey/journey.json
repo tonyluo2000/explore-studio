@@ -133,6 +133,20 @@
       "x": 185,
       "y": 132,
       "reveal": [{ "from": "S10", "state": "revealed" }]
+    },
+    {
+      "id": "twin-star-vault",
+      "name": "Twin Star Vault",
+      "region": "moonlit-ridge",
+      "icon": "vault",
+      "x": 110,
+      "y": 270,
+      "reveal": [
+        {
+          "from": "S11",
+          "state": "revealed"
+        }
+      ]
     }
   ],
   "paths": [
@@ -212,6 +226,19 @@
       "to": "weather-reader",
       "d": "M334 158C288 140 236 130 201 132",
       "reveal": [{ "from": "S10", "state": "revealed" }]
+    },
+    {
+      "id": "trail-reader-vault",
+      "kind": "trail",
+      "from": "weather-reader",
+      "to": "twin-star-vault",
+      "d": "M170 140C115 160 110 215 110 250",
+      "reveal": [
+        {
+          "from": "S11",
+          "state": "revealed"
+        }
+      ]
     }
   ],
   "frontier": {
@@ -307,6 +334,15 @@
       "story": "Beyond a gate hidden in the sky, the Weather Reader checks the engine's authored goal.",
       "snapshot": "S10_READER_READY",
       "snapshotAlt": "The actual S10 Moon Meadow Trail: Nova stands near the fully charged Storm Engine and Weather Reader after both threshold responses, with Responses 2 / 2 and M13 complete."
+    },
+    {
+      "session": "S11",
+      "kind": "reveal",
+      "landmark": "twin-star-vault",
+      "headline": "landmark",
+      "story": "Beyond a gate hidden in the sky, the Vault Keeper needs both keys at Twin Star Vault.",
+      "snapshot": "S11_VAULT_OPEN",
+      "snapshotAlt": "The actual S11 Moon Meadow Trail: both celestial keys glow and the Vault Keeper opens Twin Star Vault. Responses 2 / 2 and mission complete show both branches were heard."
     }
   ]
 }

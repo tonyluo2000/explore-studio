@@ -108,6 +108,10 @@ S10_PACKAGE: Final = "lessons/sessions/s10/student/explorer-package"
 S10_ENGINE: Final = "storm-observatory:storm-engine"
 S10_READER: Final = "storm-observatory:weather-reader"
 S10_ENTITIES: Final = (S10_ENGINE, S10_READER)
+S11_PACKAGE: Final = "lessons/sessions/s11/student/explorer-package"
+S11_KEYS: Final = ("twin-star-vault:sun-key", "twin-star-vault:moon-key")
+S11_KEEPER: Final = "twin-star-vault:vault-keeper"
+S11_HEAR_KEEPER: Final = (("walk_to", 620, 300), ("press",), ("hold", 0.35))
 
 #: The presentation runtime: everything between the task-card package files and
 #: the drawn frame, in groups an auditor can read. ``tests/test_journey_snapshots.py``
@@ -311,6 +315,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         # retired Fern / River Fountain cast or a later session's content.
         must_show=(NOVA, PIXEL, LANTERN),
         must_not_show=(
+            *S11_KEYS, S11_KEEPER,
             "storm-engine:storm-engine",
             *S10_ENTITIES,
             S08_SWITCH,
@@ -344,6 +349,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         presentation=MOON_MEADOW,
         must_show=(NOVA, PIXEL, S02_COMPASS, LANTERN),
         must_not_show=(
+            *S11_KEYS, S11_KEEPER,
             "storm-engine:storm-engine",
             *S10_ENTITIES,
             S08_SWITCH,
@@ -382,6 +388,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         presentation=MOON_MEADOW,
         must_show=(NOVA, S03_COMPASS),
         must_not_show=(
+            *S11_KEYS, S11_KEEPER,
             "storm-engine:storm-engine",
             *S10_ENTITIES,
             S08_SWITCH,
@@ -429,6 +436,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         presentation=MOON_MEADOW,
         must_show=(NOVA, LANTERN, GUIDE),
         must_not_show=(
+            *S11_KEYS, S11_KEEPER,
             "storm-engine:storm-engine",
             *S10_ENTITIES,
             S08_SWITCH,
@@ -468,6 +476,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         # collection.
         must_show=(NOVA, LANTERN, S05_GUIDE),
         must_not_show=(
+            *S11_KEYS, S11_KEEPER,
             "storm-engine:storm-engine",
             *S10_ENTITIES,
             S08_SWITCH,
@@ -529,6 +538,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         # objects; no prior cast member or later mechanic joins the scene.
         must_show=(NOVA, *S06_OBJECTS),
         must_not_show=(
+            *S11_KEYS, S11_KEEPER,
             "storm-engine:storm-engine",
             *S10_ENTITIES,
             S08_SWITCH,
@@ -575,6 +585,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         presentation=MOON_MEADOW,
         must_show=(NOVA, "sky-lantern-switch:sky-lantern"),
         must_not_show=(
+            *S11_KEYS, S11_KEEPER,
             "storm-engine:storm-engine",
             *S10_ENTITIES,
             S08_SWITCH,
@@ -620,6 +631,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         presentation=MOON_MEADOW,
         must_show=(NOVA, S08_SWITCH, S08_GUARDIAN),
         must_not_show=(
+            *S11_KEYS, S11_KEEPER,
             "storm-engine:storm-engine",
             *S10_ENTITIES,
             PIXEL,
@@ -688,6 +700,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         presentation=MOON_MEADOW,
         must_show=(NOVA, "storm-engine:storm-engine"),
         must_not_show=(
+            *S11_KEYS, S11_KEEPER,
             PIXEL,
             LANTERN,
             S02_COMPASS,
@@ -741,6 +754,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         presentation=MOON_MEADOW,
         must_show=(NOVA, *S10_ENTITIES),
         must_not_show=(
+            *S11_KEYS, S11_KEEPER,
             PIXEL,
             LANTERN,
             S02_COMPASS,
@@ -836,6 +850,56 @@ SESSIONS: Final[tuple[Session, ...]] = (
                             "counter.when_goal_reached",
                             joined=True,
                         ),
+                    ),
+                ),
+            ),
+        ),
+    ),
+    Session(
+        session="S11",
+        mission_id="require-all-switches-on",
+        player=NOVA,
+        presentation=MOON_MEADOW,
+        must_show=(NOVA, *S11_KEYS, S11_KEEPER),
+        must_not_show=(PIXEL, LANTERN, GUIDE, S05_GUIDE, *S06_OBJECTS,
+                       S08_SWITCH, S08_GUARDIAN, *S10_ENTITIES,
+                       "storm-engine:storm-engine", "sky-lantern-switch:sky-lantern"),
+        moments=(
+            Moment(
+                name="S11_VAULT_OPEN",
+                kind=HERO,
+                slug="hero",
+                steps=(
+                    *S11_HEAR_KEEPER,
+                    ("walk_to", 230, 270), ("press",), ("hold", 0.35),
+                    ("walk_to", 480, 400), ("press",), ("hold", 0.35),
+                    *S11_HEAR_KEEPER,
+                ),
+                expect=Expect(
+                    target=S11_KEEPER,
+                    visited=S11_KEYS,
+                    toggle_on=S11_KEYS,
+                    complete=True,
+                    texts=(
+                        "Responses 2 / 2", "Mission state: Complete", "Vault Keeper",
+                        PackageText(S11_PACKAGE, "character/vault-keeper.yaml",
+                                    "respond_to_two_toggles.when_all_on", joined=True),
+                    ),
+                ),
+            ),
+            Moment(
+                name="S11_VAULT_LOCKED",
+                kind=LEARNING_MOMENT,
+                slug="vault-locked",
+                steps=S11_HEAR_KEEPER,
+                expect=Expect(
+                    target=S11_KEEPER,
+                    toggle_on=(),
+                    complete=False,
+                    texts=(
+                        "Responses 1 / 2", "Vault Keeper",
+                        PackageText(S11_PACKAGE, "character/vault-keeper.yaml",
+                                    "respond_to_two_toggles.when_not_all_on", joined=True),
                     ),
                 ),
             ),

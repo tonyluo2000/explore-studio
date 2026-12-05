@@ -19,7 +19,7 @@ ROOT = Path(__file__).parents[1]
 WEBSITE = ROOT / "course4teen-website"
 DATA = WEBSITE / "lib/pythonJourney.ts"
 COMPONENT = WEBSITE / "app/components/PythonJourney.tsx"
-PUBLISHED = [f"S{i:02}" for i in range(1, 11)]
+PUBLISHED = [f"S{i:02}" for i in range(1, 12)]
 TOPICS = [
     "Output and strings", "Variables and basic types", "f-strings", "Functions",
     "Lists", "Dictionaries and loops", "Boolean state", "if / else",
@@ -107,20 +107,20 @@ def test_published_steps_follow_sessions_with_slides(rendered):
     assert rendered["publication"] == PUBLISHED
     assert [step["id"] for step in rendered["published"]] == rendered["publication"]
     assert rendered["total"] == 30
-    assert rendered["current"]["id"] == "S10"
-    assert rendered["current"]["topic"] == "Comparisons and assertions"
+    assert rendered["current"]["id"] == "S11"
+    assert rendered["current"]["topic"] == "Boolean AND"
     assert_steps(rendered["full"], PUBLISHED)
 
 
 def test_no_unpublished_objectives_or_contexts_are_rendered(rendered):
-    for sid in ("S11", "S30", "unknown"):
+    for sid in ("S12", "S30", "unknown"):
         assert rendered["compact"][sid] == ""
         assert rendered["histories"][sid] == []
     for html in [rendered["full"], *rendered["compact"].values()]:
         for step in list(source_steps().values())[len(PUBLISHED):]:
             assert step["topic"] not in unescape(html)
             assert step["capability"] not in unescape(html)
-        assert "Boolean AND" not in html
+        assert "Boolean OR" not in html
 
 
 @pytest.mark.parametrize("sid", PUBLISHED)
@@ -145,18 +145,18 @@ def test_s06_features_dictionaries_and_for_loops(rendered):
     assert "for loop" in visible(rendered["compact"]["S06"])
 
 
-def test_s10_release_preserves_previous_session_histories(rendered):
+def test_s11_release_preserves_previous_session_histories(rendered):
     previous = probe(published=PUBLISHED[:-1], sessions=PUBLISHED)
-    assert previous["compact"]["S10"] == ""
+    assert previous["compact"]["S11"] == ""
     for sid in PUBLISHED[:-1]:
         assert previous["compact"][sid] == rendered["compact"][sid]
     assert "Comparisons and assertions" in rendered["compact"]["S10"]
-    assert_steps(rendered["compact"]["S10"], PUBLISHED[-5:], cumulative_count=10)
+    assert_steps(rendered["compact"]["S11"], PUBLISHED[-5:], cumulative_count=11)
 
 
 @pytest.fixture(scope="module")
 def all_published(rendered):
-    # Publication is simulated in the probe process only. The real site stays S10.
+    # Publication is simulated in the probe process only. The real site stays S11.
     ids = [f"S{i:02}" for i in range(1, 31)]
     return probe(published=ids, sessions=ids)
 
@@ -252,19 +252,19 @@ needs_site = pytest.mark.skipif(not SITE_OUT, reason="set JOURNEY_SITE_OUT to a 
 
 
 @needs_site
-def test_fresh_build_journey_has_exactly_s01_through_s10():
+def test_fresh_build_journey_has_exactly_s01_through_s11():
     html = (ROOT / SITE_OUT / "students/journey/index.html").read_text()
     assert "Two journeys, one course." in visible(html)
     assert "Explorer Journey" in visible(html) and "Python Journey" in visible(html)
     assert_steps(panel(html), PUBLISHED)
     assert panel(html).startswith('<div class="python-journey python-journey-full"')
-    assert "Boolean state" in html and "Boolean AND" not in html
+    assert "Boolean state" in html and "Boolean OR" not in html
     for step in list(source_steps().values())[len(PUBLISHED):]:
         assert step["topic"] not in unescape(panel(html))
         assert step["capability"] not in unescape(html)
     assert "Next: coming soon" in visible(panel(html))
-    assert not (ROOT / SITE_OUT / "students/slides/s11/index.html").exists()
-    assert not (ROOT / SITE_OUT / "students/learn/s11/index.html").exists()
+    assert not (ROOT / SITE_OUT / "students/slides/s12/index.html").exists()
+    assert not (ROOT / SITE_OUT / "students/learn/s12/index.html").exists()
 
 
 @needs_site
@@ -277,7 +277,7 @@ def test_fresh_build_session_context_has_no_later_objectives(sid, kind):
     assert_steps(context, ids[-5:] if len(ids) > 8 else ids, cumulative_count=len(ids))
     assert "Explorer Journey" in visible(html)
     assert "World Journey" not in visible(html)
-    assert ("Boolean state" in context) is (sid in ("S07", "S08", "S09", "S10"))
+    assert ("Boolean state" in context) is (sid in ("S07", "S08", "S09", "S10", "S11"))
     for step in list(source_steps().values())[len(ids):]:
         assert step["topic"] not in unescape(context)
         assert step["capability"] not in unescape(html)  # includes RSC payloads
@@ -292,4 +292,4 @@ def test_future_curriculum_never_ships_in_browser_bundles():
         source = path.read_text()
         for step in list(source_steps().values())[len(PUBLISHED):]:
             assert step["capability"] not in source, path
-        assert "Boolean AND" not in source, path
+        assert "Boolean OR" not in source, path

@@ -23,7 +23,7 @@ def test_s07_publication_and_shared_context():
         r'"S\d\d"',
         calendar.split("sessionsWithSlides: readonly string[] = ", 1)[1].split(";", 1)[0],
     )
-    assert ids == [f'"S{i:02}"' for i in range(1, 11)]
+    assert ids == [f'"S{i:02}"' for i in range(1, 12)]
     slides = SLIDES.read_text()
     assert "<JourneyContext session={session.id} />" in slides
     assert '<PythonJourney session={session.id} mode="compact" />' in slides
@@ -102,7 +102,7 @@ def test_s07_journey_stop_and_snapshot_state_contract():
     from scripts.journey_snapshots import SESSIONS_BY_ID
 
     data = json.loads((WEB / "journey/journey.json").read_text())
-    assert [stop["session"] for stop in data["stops"]] == [f"S{i:02}" for i in range(1, 11)]
+    assert [stop["session"] for stop in data["stops"]] == [f"S{i:02}" for i in range(1, 12)]
     assert (
         next(stop for stop in data["stops"] if stop["session"] == "S07")["landmark"] == "sky-signal"
     )

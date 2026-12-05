@@ -1,4 +1,4 @@
-"""S10 website publication, boundary lesson truth, and S11 public boundary."""
+"""S10 teaching and historical views stay frozen after S11 publication."""
 
 from __future__ import annotations
 
@@ -25,16 +25,16 @@ def _canonical_card_line() -> str:
     return "explore-package trail " + " ".join(rest.split())
 
 
-def test_s10_is_the_exact_publication_boundary():
-    assert published_sessions() == tuple(f"S{i:02}" for i in range(1, 11))
+def test_s10_remains_published_after_s11():
+    assert published_sessions() == tuple(f"S{i:02}" for i in range(1, 12))
     published = re.search(r"export const sessionsWithSlides[^=]*= \[([^\]]*)\]", CALENDAR.read_text()).group(1)
     assert re.findall(r'"(S\d\d)"', published) == [
-        f"S{i:02}" for i in range(1, 11)
+        f"S{i:02}" for i in range(1, 12)
     ]
     assert SLIDES.is_file()
     assert 'id: "S10"' in LEARN.read_text()
-    assert not (WEB / "app/students/slides/s11").exists()
-    assert 'id: "S11"' not in LEARN.read_text()
+    assert (WEB / "app/students/slides/s11").exists()
+    assert 'id: "S11"' in LEARN.read_text()
 
 
 def test_title_date_and_trail_command_come_from_canonical_sources():
@@ -89,16 +89,16 @@ def test_false_true_true_and_deliberate_bug_are_executable():
 
 def test_python_journey_current_progress_and_bounded_history():
     result = probe(sessions=["S08", "S09", "S10", "S11"])
-    assert result["current"] == source_steps()["S10"]
+    assert result["current"] == source_steps()["S11"]
     html = result["compact"]["S10"]
     assert re.findall(r'data-python-step="([^"]+)"', html) == ["S06", "S07", "S08", "S09", "S10"]
     assert "+ 5 earlier Python steps" in visible(html)
     assert "10 / 30" in visible(html)
-    assert result["compact"]["S11"] == ""
-    assert "Boolean AND" not in result["full"]
+    assert result["compact"]["S11"]
+    assert "Boolean AND" not in html
 
 
-def test_explorer_journey_and_real_snapshot_are_published_without_s11():
+def test_s10_explorer_journey_and_real_snapshot_remain_published():
     row = SESSIONS_BY_ID["S10"]
     assert row.mission_id == "compare-a-counter-to-its-goal"
     assert [moment.name for moment in row.moments] == [
@@ -113,12 +113,12 @@ def test_explorer_journey_and_real_snapshot_are_published_without_s11():
     assert '"session": "S10"' in journey
     assert '"id": "weather-reader"' in journey
     assert '"snapshot": "S10_READER_READY"' in journey
-    assert '"session": "S11"' not in journey
-    assert "/journey/s11/" not in journey
+    assert '"session": "S11"' in journey
+    assert '"snapshot": "S11_VAULT_OPEN"' in journey
 
 
 def test_s11_detail_is_absent_from_s10_public_material():
-    public = SLIDES.read_text() + LEARN.read_text().split('id: "S10",', 1)[1]
+    public = SLIDES.read_text() + LEARN.read_text().split('id: "S10",', 1)[1].split('id: "S11",', 1)[0]
     for forbidden in ("Boolean AND", "truth table", "two Boolean parameters"):
         assert forbidden not in public
     assert "S11 · Require Both Keys · Sat, Dec 12, 2026" in SLIDES.read_text()
