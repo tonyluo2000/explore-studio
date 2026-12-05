@@ -41,7 +41,7 @@ PROBE = Path(__file__).with_name("journey_map_probe.mjs")
 
 JOURNEY_FILES = (JOURNEY_JSON, JOURNEY_LIB, STATE_LIB, PAGE, MAP, CONTEXT)
 
-#: Story and places that belong to later sessions (curriculum S11 onward). None
+#: Story and places that belong to later sessions (curriculum S12 onward). None
 #: may appear in Journey data or Journey code until that session is published.
 LATER_STORY = (
     "Sky gate",
@@ -114,14 +114,14 @@ def probe(**request: object) -> dict:  # type: ignore[type-arg]
     return json.loads(result.stdout)
 
 
-THROUGH = ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10"]
+THROUGH = ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11"]
 
 
 @pytest.fixture(scope="module")
 def journey_run() -> dict:  # type: ignore[type-arg]
     if NODE is None:
         pytest.skip("needs Node 22.18+ to run lib/journeyState.ts")
-    return probe(through=THROUGH, contexts=[*THROUGH, "S11", "S30"])
+    return probe(through=THROUGH, contexts=[*THROUGH, "S12", "S30"])
 
 
 def _by_id(items: list[dict]) -> dict[str, dict]:  # type: ignore[type-arg]
@@ -160,6 +160,7 @@ def test_exactly_one_detailed_stop_per_published_session() -> None:
         "S08": ("reveal", "cloud-gate"),
         "S09": ("reveal", "storm-engine"),
         "S10": ("reveal", "weather-reader"),
+        "S11": ("reveal", "twin-star-vault"),
     }
     for stop in _journey()["stops"]:
         assert len(stop["story"]) <= 90, stop["session"]
@@ -181,16 +182,16 @@ def test_journey_data_duplicates_no_calendar_or_url_facts() -> None:
 
 
 @needs_node
-def test_current_stop_is_s10_at_the_weather_reader(journey_run) -> None:  # type: ignore[no-untyped-def]
-    assert journey_run["current"] == "S10"
-    state = journey_run["states"]["S10"]
+def test_current_stop_is_s11_at_twin_star_vault(journey_run) -> None:  # type: ignore[no-untyped-def]
+    assert journey_run["current"] == "S11"
+    state = journey_run["states"]["S11"]
     current = state["currentStop"]
-    assert current["session"]["id"] == "S10"
+    assert current["session"]["id"] == "S11"
     assert current["kind"] == "reveal"
-    assert current["place"] == "Weather Reader"
-    assert current["location"] == "Weather Reader · Moonlit Ridge"
-    assert (current["session"]["number"], state["totalSessions"]) == (10, 30)
-    assert state["nextSession"] == _calendar()["S11"]
+    assert current["place"] == "Twin Star Vault"
+    assert current["location"] == "Twin Star Vault · Moonlit Ridge"
+    assert (current["session"]["number"], state["totalSessions"]) == (11, 30)
+    assert state["nextSession"] == _calendar()["S12"]
 
 
 EXPECTED = {
@@ -294,6 +295,9 @@ EXPECTED["S09"]["paths"]["trail-gate-engine"] = "revealed"
 EXPECTED["S10"] = copy.deepcopy(EXPECTED["S09"])
 EXPECTED["S10"]["landmarks"].update({"storm-engine": "revealed", "weather-reader": "current"})
 EXPECTED["S10"]["paths"]["trail-engine-reader"] = "revealed"
+EXPECTED["S11"] = copy.deepcopy(EXPECTED["S10"])
+EXPECTED["S11"]["landmarks"].update({"weather-reader": "revealed", "twin-star-vault": "current"})
+EXPECTED["S11"]["paths"]["trail-reader-vault"] = "revealed"
 
 
 @needs_node
@@ -349,7 +353,7 @@ def test_hinted_things_carry_no_name_and_hidden_things_are_absent(journey_run) -
 
 @needs_node
 def test_unpublished_session_has_no_journey_state(journey_run) -> None:  # type: ignore[no-untyped-def]
-    assert probe(through=["S11"])["states"]["S11"] == {"error": "No published Journey stop for S11"}
+    assert probe(through=["S12"])["states"]["S12"] == {"error": "No published Journey stop for S12"}
 
 
 def test_only_one_generic_unnamed_fog_frontier() -> None:
@@ -391,7 +395,7 @@ def test_journey_files_carry_no_later_story(path: Path) -> None:
 
 def test_journey_icons_are_only_published_entities() -> None:
     icons = {landmark["icon"] for landmark in _journey()["landmarks"]}
-    assert icons == {"lander", "lantern", "compass", "guide", "markers", "engine"}
+    assert icons == {"lander", "lantern", "compass", "guide", "markers", "engine", "vault"}
     names = {landmark["name"] for landmark in _journey()["landmarks"]}
     assert names == {
         "Landing Site",
@@ -403,6 +407,7 @@ def test_journey_icons_are_only_published_entities() -> None:
         "Cloud Gate",
         "Storm Engine",
         "Weather Reader",
+        "Twin Star Vault",
     }
     regions = {region.get("name") for region in _journey()["regions"]}
     assert regions == {"Moon Meadow", "Moonlit Ridge", None}
@@ -433,14 +438,14 @@ def _errors(**request: object) -> list[str]:
 
 @needs_node
 def test_validation_rejects_a_published_session_without_a_stop() -> None:
-    errors = _errors(published=[*THROUGH, "S11"])
+    errors = _errors(published=[*THROUGH, "S12"])
     assert any("must be exactly the published sessions" in error for error in errors), errors
 
 
 @needs_node
 def test_validation_rejects_detail_for_an_unpublished_session() -> None:
     def future_stop(data: dict) -> None:  # type: ignore[type-arg]
-        data["stops"].append({**data["stops"][-1], "session": "S11"})
+        data["stops"].append({**data["stops"][-1], "session": "S12"})
 
     def future_landmark(data: dict) -> None:  # type: ignore[type-arg]
         data["landmarks"].append(
@@ -448,7 +453,7 @@ def test_validation_rejects_detail_for_an_unpublished_session() -> None:
                 **data["landmarks"][0],
                 "id": "future",
                 "name": "Future Place",
-                "reveal": [{"from": "S11", "state": "revealed"}],
+                "reveal": [{"from": "S12", "state": "revealed"}],
             }
         )
 
@@ -603,7 +608,7 @@ def test_validation_fails_closed_on_frontier_mutations(case: str) -> None:
 def test_frontier_is_visible_from_its_story_handoff(journey_run) -> None:  # type: ignore[no-untyped-def]
     for through in THROUGH:
         frontiers = [r for r in journey_run["states"][through]["regions"] if r["frontier"]]
-        if through in ("S06", "S07", "S08", "S09", "S10"):
+        if through in ("S06", "S07", "S08", "S09", "S10", "S11"):
             assert [(r["id"], r["name"], r["state"]) for r in frontiers] == [
                 ("beyond-ridge", None, "fogged")
             ]
@@ -636,7 +641,7 @@ def _future_endpoint(data: dict) -> None:  # type: ignore[type-arg]
             **_landmark(data, "landing-site"),
             "id": "far-camp",
             "name": "Far Camp",
-            "reveal": [{"from": "S11", "state": "revealed"}],
+            "reveal": [{"from": "S12", "state": "revealed"}],
         }
     )
     _path(data, "bearing-clearing-guide")["to"] = "far-camp"
@@ -1140,6 +1145,7 @@ CONTEXTS = {
     "S08": ("Cloud Gate · Moonlit Ridge", "Nova finds a gate hidden in the sky"),
     "S09": ("Storm Engine · Moonlit Ridge", "sparks power the Storm Engine"),
     "S10": ("Weather Reader · Moonlit Ridge", "Weather Reader checks the engine's authored goal"),
+    "S11": ("Twin Star Vault · Moonlit Ridge", "Vault Keeper needs both keys"),
 }
 
 
@@ -1155,7 +1161,7 @@ def test_journey_context_for_each_published_session(journey_run, session) -> Non
 
 @needs_node
 def test_unpublished_sessions_get_no_journey_context(journey_run) -> None:  # type: ignore[no-untyped-def]
-    assert journey_run["contexts"]["S11"] is None
+    assert journey_run["contexts"]["S12"] is None
     assert journey_run["contexts"]["S30"] is None
     assert "if (!stop) return null;" in _read(CONTEXT)
 
@@ -1252,20 +1258,20 @@ def _visible(html: str) -> str:
 
 
 @needs_site
-def test_rendered_journey_page_shows_s10_and_nothing_later() -> None:
+def test_rendered_journey_page_shows_s11_and_nothing_later() -> None:
     html = _html("students/journey")
     text = _visible(html)
-    assert "S10 · Weather Reader" in text
+    assert "S11 · Twin Star Vault" in text
     assert "/journey/s10/hero-480.webp" in html
-    assert re.search(r"10\s*/\s*30", text)
+    assert re.search(r"11\s*/\s*30", text)
     for sid in ("s01", "s02", "s03", "s04", "s05"):
         assert f"/journey/{sid}/hero-480.webp" in html
-    for sid in ("s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10"):
+    for sid in ("s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11"):
         assert f'href="/students/slides/{sid}/"' in html
         assert f'href="/students/learn/{sid}/"' in html
-    assert "/journey/s11" not in html
-    assert "/students/slides/s11/" not in html
-    assert "/students/learn/s11/" not in html
+    assert "/journey/s12" not in html
+    assert "/students/slides/s12/" not in html
+    assert "/students/learn/s12/" not in html
     assert 'class="journey-stop-visual"' in html
     assert 'class="jm-svg jm-svg-focused"' in html
     assert 'href="/journey/s06/hero.webp"' not in html
@@ -1282,7 +1288,7 @@ def test_rendered_journey_page_shows_s10_and_nothing_later() -> None:
         assert removed not in text
     calendar = _calendar()
     # The next session is its public calendar title and date only.
-    assert f"S11 · {calendar['S11']['title']}" in text
+    assert f"S12 · {calendar['S12']['title']}" in text
     future_titles = {
         session["title"] for sid, session in calendar.items() if sid not in _published()
     }

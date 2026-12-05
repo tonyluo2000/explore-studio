@@ -128,3 +128,28 @@ def test_the_s01_arrival_with_a_prompt_is_rejected() -> None:
     prompted = dataclasses.replace(row.hero, steps=(("hold", 1.2),))
     with pytest.raises(CaptureError, match="target is pixel-companion:pixel, expected no prompt"):
         capture_moment(row, prompted, command)
+
+
+def test_authored_keeper_color_requires_a_real_art_draw_attempt() -> None:
+    from scripts.capture_journey_snapshots import _verify
+    from scripts.trail_driver import Trail
+
+    row, command = resolve("S11")
+    moment = row.moments[1]
+    trail = Trail([journey.package_root(p) for p in command.packages],
+                  mission_id=command.mission_id, player=command.player)
+    try:
+        trail.walk_to(620, 300)
+        trail.press()
+        trail.hold(0.35)
+        # Gold differs from the blue trusted sheet, so the runtime draws
+        # its authored-color procedural Keeper instead. This is intentional.
+        assert _verify(trail, row, moment, command) == []
+        assert any(asset == "characters/moonlit-guide" and not ok
+                   for asset, _, _, _, _, ok in trail.renderer.sprites)
+        trail.renderer.sprites = [record for record in trail.renderer.sprites
+                                  if record[0] != "characters/moonlit-guide"]
+        problems = _verify(trail, row, moment, command)
+        assert any("vault-keeper fell back" in problem for problem in problems)
+    finally:
+        trail.close()

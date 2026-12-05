@@ -177,7 +177,17 @@ def _verify(trail, row: Session, moment: Moment, command: TrailCommand) -> list[
             if expected_sheet is None and identity not in PRESENTATION_PRIMITIVE_IDS:
                 problems.append(f"{qualified_id} has no trusted art in {row.mission_id}")
             elif expected_sheet is not None and (expected_sheet, entity.x) not in drawn:
-                problems.append(f"{qualified_id} fell back instead of drawing {expected_sheet}")
+                # Trusted character sheets have a fixed accent. The runtime
+                # deliberately draws its posed procedural art for an authored
+                # alternate color (S11's gold Vault Keeper, for example).
+                accent = renderer.sprite_sheets.accent(expected_sheet)
+                recolored = accent is not None and entity.color != accent
+                attempted = any(
+                    asset == expected_sheet and x == entity.x
+                    for asset, x, *_ in renderer.sprites
+                )
+                if not (recolored and attempted):
+                    problems.append(f"{qualified_id} fell back instead of drawing {expected_sheet}")
     for qualified_id in row.must_not_show:
         if qualified_id in entities:
             problems.append(f"{qualified_id} belongs to another session but is in the scene")

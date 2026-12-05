@@ -52,6 +52,7 @@ const ICON_LAYOUT: Record<string, { gem: number; label: number }> = {
   guide: { gem: 82, label: 62 },
   markers: { gem: 74, label: 68 },
   engine: { gem: 80, label: 64 },
+  vault: { gem: 110, label: 64 },
 };
 
 function layout(icon: string) {
@@ -304,6 +305,18 @@ function StormEngine({ x, y }: { x: number; y: number }) {
   </g>;
 }
 
+function TwinStarVault({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect x={-28} y={-48} width={56} height={54} rx={10} fill="#26253f" stroke="#b7a5df" strokeWidth={3} />
+      <path d="M0-46V4" stroke="#8e83af" strokeWidth={2} />
+      <path d="M-14-35l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#f1ce6c" />
+      <path d="M14-35l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#83cde5" />
+      <circle cx={0} cy={-7} r={4} fill="#f1ce6c" />
+    </g>
+  );
+}
+
 function Landmark({ landmark, number, soft }: { landmark: LandmarkView; number: number; soft: string }) {
   const { x, y } = landmark;
   const place = layout(landmark.icon);
@@ -312,6 +325,7 @@ function Landmark({ landmark, number, soft }: { landmark: LandmarkView; number: 
     : landmark.icon === "compass" ? <StoneCircle landmark={landmark} soft={soft} />
     : landmark.icon === "lantern" ? <Shrine x={x} y={y} soft={soft} />
     : landmark.icon === "engine" ? <StormEngine x={x} y={y} />
+    : landmark.icon === "vault" ? <TwinStarVault x={x} y={y} />
     : landmark.icon === "markers" ? <GardenMarkers x={x} y={y} soft={soft} />
     : <Guide landmark={landmark} soft={soft} />;
   return (

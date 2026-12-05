@@ -38,13 +38,12 @@ export default function StudentSlidesIndexPage() {
           <ol className="calendar-list">
             {classSessions.map((session) => {
               const isPublished = sessionsWithSlides.includes(session.id);
-              const hasLiveSlides = isPublished || session.id === "S11";
               const stop = isPublished ? journeyContext(session.id) : null;
               return (
                 <li key={session.id} className="calendar-item">
                   <div className="calendar-row slides-row">
                     <span className="calendar-session-id">{session.id}</span>
-                    {hasLiveSlides ? (
+                    {isPublished ? (
                       <Link className="calendar-title slides-link" href={`/students/slides/${session.id.toLowerCase()}/`}>
                         {session.title}
                       </Link>

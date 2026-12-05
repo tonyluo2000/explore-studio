@@ -809,6 +809,59 @@ True`,
       "Explain which evidence belongs to Python, which values are declarative YAML, and which count exists only in this fresh Trail run.",
     ],
   },
+  {
+    id: "S11",
+    concepts: [
+      { term: "Boolean AND", meaning: "and is True only when both Boolean inputs are True." },
+      { term: "two Boolean parameters", meaning: "first_on and second_on receive the two key states independently." },
+      { term: "truth table", meaning: "Four rows cover every pair: FF → False, FT → False, TF → False, TT → True." },
+    ],
+    code: `def both_keys(first_on, second_on):
+    return first_on and second_on
+
+
+print(both_keys(False, False))
+print(both_keys(False, True))
+print(both_keys(True, False))
+print(both_keys(True, True))`,
+    runCommand: "python lessons/sessions/s11/student/starter.py",
+    output: `False
+False
+False
+True`,
+    meanings: [
+      { term: "def both_keys(first_on, second_on):", meaning: "Defines a function receiving the Sun Key and Moon Key states." },
+      { term: "return first_on and second_on", meaning: "Returns True only when both keys are on. Either False input makes the result False." },
+      { term: "both_keys(False, False)", meaning: "Neither key is on: False." },
+      { term: "both_keys(False, True)", meaning: "Only the second key is on: False." },
+      { term: "both_keys(True, False)", meaning: "Only the first key is on: False. This case exposes the starter bug." },
+      { term: "both_keys(True, True)", meaning: "Both keys are on: True." },
+    ],
+    why: [
+      "Predict every row before running the starter or opening AI help. Compare observed output with your predictions, repair one return expression, and rerun all four cases.",
+      "Programs use AND when all conditions must hold, such as having a ticket and an open entrance. One successful condition alone is insufficient.",
+      "Local Python models the rule. Validated YAML lists the two toggle IDs and the Vault Keeper's fallback and success responses. Trail owns actual key states and never imports or executes student Python. Every launch starts fresh.",
+      "In Twin Star Vault, M10 · Unlock the Secret (require-all-switches-on) completes only after both response branches display. Turning both keys on alone does not complete the mission.",
+    ],
+    debugged: {
+      broken: "return first_on",
+      error: "True, False returns True in the starter, but the both-keys rule requires False.",
+      explanation: "The starter ignores second_on. Change only the return expression to combine both inputs with and; do not add an if/else. Recheck all four rows.",
+      fixed: "return first_on and second_on",
+    },
+    keyWords: [
+      { term: "Boolean", meaning: "One of two values: True or False." },
+      { term: "and", meaning: "Requires both conditions to be True." },
+      { term: "parameter", meaning: "A named input to a function." },
+      { term: "truth table", meaning: "A complete list of input combinations and their expected results." },
+    ],
+    tryIt: [
+      "Write FF, FT, TF, and TT predictions and explain each before execution. Run the starter, identify the first mismatch, repair it, and compare all four repaired outputs.",
+      "Validate and launch the task-card Trail. Hear the Vault Keeper with one or both keys off, then turn both keys on and speak again. Keep evidence of both responses and Responses 2 / 2.",
+      "The fallback line is the same when one key or both keys are off. Use the truth table to explain what must change. Personalize response messages while keeping field names, IDs, and the two-toggle rule.",
+      "Record your original prediction, actual result, tested revision, and why the check protects the rule. Explain accepted code in your own words.",
+    ],
+  },
 ];
 
 export const sessionsWithNotes = learnSessions.map((session) => session.id);
