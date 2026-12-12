@@ -19,6 +19,7 @@ from explore.packages import (
     load_explorer_package,
     plan_local_classroom_trail,
 )
+from scripts.journey_snapshots import published_sessions
 
 PROJECT_ROOT = Path(__file__).parents[1]
 SESSIONS = PROJECT_ROOT / "lessons" / "sessions"
@@ -453,17 +454,8 @@ def test_website_learn_route_is_data_driven_for_written_sessions_only():
 
     assert route.is_file()
     assert "generateStaticParams" in _read(route)
-    assert re.findall(r'^\s+id: "(S\d\d)"', learn_data, re.MULTILINE) == [
-        "S01",
-        "S02",
-        "S03",
-        "S04",
-        "S05",
-        "S06",
-        "S07",
-        "S08",
-        "S09",
-    ]
+    learn_ids = re.findall(r'^\s+id: "(S\d\d)"', learn_data, re.MULTILINE)
+    assert learn_ids == list(published_sessions())
     for heading in (
         "Python concept",
         "Code we wrote",

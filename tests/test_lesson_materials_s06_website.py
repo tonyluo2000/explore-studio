@@ -53,7 +53,9 @@ def _js_string(source: str, key: str) -> str:
 
 
 def test_s06_remains_published_with_s11() -> None:
-    assert _published() == ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11"]
+    assert _published() == [
+        "S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11"
+    ]
     assert SLIDES.is_file()
     assert re.findall(r'^\s+id: "(S\d\d)"', _read(LEARN), re.MULTILINE) == _published()
     assert (WEBSITE / "app" / "students" / "slides" / "s10" / "page.tsx").is_file()
