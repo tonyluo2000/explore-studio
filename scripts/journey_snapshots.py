@@ -1,7 +1,7 @@
 """The Journey snapshot contract: one session-moment table, fingerprints, and the manifest.
 
 Every published session with a canonical ``explore-package trail`` command gets
-one required HERO snapshot (the session's learning moment) and at most two
+one required HERO snapshot (the session's learning moment) and at most three
 optional ones (``LEARNING_MOMENT``, ``COMPLETE``). This module holds only data
 and pure checks, so tests import it without starting pygame;
 ``scripts/capture_journey_snapshots.py`` drives the real Trail to capture them.
@@ -74,7 +74,7 @@ WEBP_SETTINGS: Final[Mapping[str, object]] = {
 
 HERO, LEARNING_MOMENT, COMPLETE = "HERO", "LEARNING_MOMENT", "COMPLETE"
 KINDS: Final = (HERO, LEARNING_MOMENT, COMPLETE)
-MAX_OPTIONAL: Final = 2
+MAX_OPTIONAL: Final = 3
 STANDARD, MOON_MEADOW = "standard", "moon-meadow"
 
 NOVA: Final = "nova-character:nova"
@@ -112,6 +112,15 @@ S11_PACKAGE: Final = "lessons/sessions/s11/student/explorer-package"
 S11_KEYS: Final = ("twin-star-vault:sun-key", "twin-star-vault:moon-key")
 S11_KEEPER: Final = "twin-star-vault:vault-keeper"
 S11_HEAR_KEEPER: Final = (("walk_to", 620, 300), ("press",), ("hold", 0.35))
+
+S12_PACKAGE: Final = "lessons/sessions/s12/student/explorer-package"
+S12_RIVER: Final = "storm-rescue-signals:river-signal"
+S12_HILL: Final = "storm-rescue-signals:hill-signal"
+S12_PILOT: Final = "storm-rescue-signals:rescue-pilot"
+S12_ENTITIES: Final = (S12_RIVER, S12_HILL, S12_PILOT)
+S12_HEAR_PILOT: Final = (("walk_to", 710, 330), ("press",), ("hold", 0.35))
+S12_TOGGLE_RIVER: Final = (("walk_to", 270, 390), ("press",), ("hold", 0.35))
+S12_TOGGLE_HILL: Final = (("walk_to", 570, 190), ("press",), ("hold", 0.35))
 
 #: The presentation runtime: everything between the task-card package files and
 #: the drawn frame, in groups an auditor can read. ``tests/test_journey_snapshots.py``
@@ -226,6 +235,16 @@ class PackageText:
     index: int | None = None
 
 
+S12_NO_SIGNAL: Final = PackageText(
+    S12_PACKAGE, "character/rescue-pilot.yaml", "respond_to_either_toggle.when_both_off",
+    joined=True,
+)
+S12_SAFE_ROUTE: Final = PackageText(
+    S12_PACKAGE, "character/rescue-pilot.yaml", "respond_to_either_toggle.when_either_on",
+    joined=True,
+)
+
+
 @dataclass(frozen=True)
 class Fixture:
     """A supported student edit, applied to a temporary copy of one package."""
@@ -315,6 +334,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         # retired Fern / River Fountain cast or a later session's content.
         must_show=(NOVA, PIXEL, LANTERN),
         must_not_show=(
+            *S12_ENTITIES,
             *S11_KEYS, S11_KEEPER,
             "storm-engine:storm-engine",
             *S10_ENTITIES,
@@ -349,6 +369,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         presentation=MOON_MEADOW,
         must_show=(NOVA, PIXEL, S02_COMPASS, LANTERN),
         must_not_show=(
+            *S12_ENTITIES,
             *S11_KEYS, S11_KEEPER,
             "storm-engine:storm-engine",
             *S10_ENTITIES,
@@ -388,6 +409,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         presentation=MOON_MEADOW,
         must_show=(NOVA, S03_COMPASS),
         must_not_show=(
+            *S12_ENTITIES,
             *S11_KEYS, S11_KEEPER,
             "storm-engine:storm-engine",
             *S10_ENTITIES,
@@ -436,6 +458,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         presentation=MOON_MEADOW,
         must_show=(NOVA, LANTERN, GUIDE),
         must_not_show=(
+            *S12_ENTITIES,
             *S11_KEYS, S11_KEEPER,
             "storm-engine:storm-engine",
             *S10_ENTITIES,
@@ -476,6 +499,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         # collection.
         must_show=(NOVA, LANTERN, S05_GUIDE),
         must_not_show=(
+            *S12_ENTITIES,
             *S11_KEYS, S11_KEEPER,
             "storm-engine:storm-engine",
             *S10_ENTITIES,
@@ -538,6 +562,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         # objects; no prior cast member or later mechanic joins the scene.
         must_show=(NOVA, *S06_OBJECTS),
         must_not_show=(
+            *S12_ENTITIES,
             *S11_KEYS, S11_KEEPER,
             "storm-engine:storm-engine",
             *S10_ENTITIES,
@@ -585,6 +610,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         presentation=MOON_MEADOW,
         must_show=(NOVA, "sky-lantern-switch:sky-lantern"),
         must_not_show=(
+            *S12_ENTITIES,
             *S11_KEYS, S11_KEEPER,
             "storm-engine:storm-engine",
             *S10_ENTITIES,
@@ -631,6 +657,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         presentation=MOON_MEADOW,
         must_show=(NOVA, S08_SWITCH, S08_GUARDIAN),
         must_not_show=(
+            *S12_ENTITIES,
             *S11_KEYS, S11_KEEPER,
             "storm-engine:storm-engine",
             *S10_ENTITIES,
@@ -700,6 +727,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         presentation=MOON_MEADOW,
         must_show=(NOVA, "storm-engine:storm-engine"),
         must_not_show=(
+            *S12_ENTITIES,
             *S11_KEYS, S11_KEEPER,
             PIXEL,
             LANTERN,
@@ -754,6 +782,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         presentation=MOON_MEADOW,
         must_show=(NOVA, *S10_ENTITIES),
         must_not_show=(
+            *S12_ENTITIES,
             *S11_KEYS, S11_KEEPER,
             PIXEL,
             LANTERN,
@@ -861,7 +890,7 @@ SESSIONS: Final[tuple[Session, ...]] = (
         player=NOVA,
         presentation=MOON_MEADOW,
         must_show=(NOVA, *S11_KEYS, S11_KEEPER),
-        must_not_show=(PIXEL, LANTERN, GUIDE, S05_GUIDE, *S06_OBJECTS,
+        must_not_show=(*S12_ENTITIES, PIXEL, LANTERN, GUIDE, S05_GUIDE, *S06_OBJECTS,
                        S08_SWITCH, S08_GUARDIAN, *S10_ENTITIES,
                        "storm-engine:storm-engine", "sky-lantern-switch:sky-lantern"),
         moments=(
@@ -901,6 +930,65 @@ SESSIONS: Final[tuple[Session, ...]] = (
                         PackageText(S11_PACKAGE, "character/vault-keeper.yaml",
                                     "respond_to_two_toggles.when_not_all_on", joined=True),
                     ),
+                ),
+            ),
+        ),
+    ),
+    Session(
+        session="S12",
+        mission_id="open-with-either-switch",
+        player=NOVA,
+        presentation=MOON_MEADOW,
+        must_show=(NOVA, *S12_ENTITIES),
+        must_not_show=(PIXEL, LANTERN, GUIDE, S05_GUIDE, *S06_OBJECTS,
+                       S08_SWITCH, S08_GUARDIAN, *S10_ENTITIES, *S11_KEYS, S11_KEEPER),
+        moments=(
+            Moment(
+                name="S12_RESCUE_COMPLETE",
+                kind=HERO,
+                slug="hero",
+                steps=(
+                    *S12_HEAR_PILOT,
+                    *S12_TOGGLE_RIVER, *S12_HEAR_PILOT,
+                    *S12_TOGGLE_RIVER, *S12_TOGGLE_HILL, *S12_HEAR_PILOT,
+                ),
+                expect=Expect(
+                    target=S12_PILOT,
+                    visited=(S12_RIVER, S12_HILL),
+                    toggle_on=(S12_HILL,),
+                    complete=True,
+                    texts=("Responses 3 / 3", "Mission state: Complete", "Rescue Pilot",
+                           S12_SAFE_ROUTE),
+                ),
+            ),
+            Moment(
+                name="S12_BOTH_OFF",
+                kind=LEARNING_MOMENT,
+                slug="both-off",
+                steps=S12_HEAR_PILOT,
+                expect=Expect(
+                    target=S12_PILOT, toggle_on=(),
+                    texts=("Responses 1 / 3", "Rescue Pilot", S12_NO_SIGNAL),
+                ),
+            ),
+            Moment(
+                name="S12_RIVER_ONLY",
+                kind=LEARNING_MOMENT,
+                slug="river-only",
+                steps=(*S12_TOGGLE_RIVER, *S12_HEAR_PILOT),
+                expect=Expect(
+                    target=S12_PILOT, visited=(S12_RIVER,), toggle_on=(S12_RIVER,),
+                    texts=("Responses 1 / 3", "Rescue Pilot", S12_SAFE_ROUTE),
+                ),
+            ),
+            Moment(
+                name="S12_HILL_ONLY",
+                kind=LEARNING_MOMENT,
+                slug="hill-only",
+                steps=(*S12_TOGGLE_HILL, *S12_HEAR_PILOT),
+                expect=Expect(
+                    target=S12_PILOT, visited=(S12_HILL,), toggle_on=(S12_HILL,),
+                    texts=("Responses 1 / 3", "Rescue Pilot", S12_SAFE_ROUTE),
                 ),
             ),
         ),

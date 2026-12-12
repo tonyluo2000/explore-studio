@@ -26,10 +26,10 @@ def _canonical_card_line() -> str:
 
 
 def test_s10_remains_published_after_s11():
-    assert published_sessions() == tuple(f"S{i:02}" for i in range(1, 12))
+    assert published_sessions() == tuple(f"S{i:02}" for i in range(1, 13))
     published = re.search(r"export const sessionsWithSlides[^=]*= \[([^\]]*)\]", CALENDAR.read_text()).group(1)
     assert re.findall(r'"(S\d\d)"', published) == [
-        f"S{i:02}" for i in range(1, 12)
+        f"S{i:02}" for i in range(1, 13)
     ]
     assert SLIDES.is_file()
     assert 'id: "S10"' in LEARN.read_text()
@@ -89,7 +89,7 @@ def test_false_true_true_and_deliberate_bug_are_executable():
 
 def test_python_journey_current_progress_and_bounded_history():
     result = probe(sessions=["S08", "S09", "S10", "S11"])
-    assert result["current"] == source_steps()["S11"]
+    assert result["current"] == source_steps()["S12"]
     html = result["compact"]["S10"]
     assert re.findall(r'data-python-step="([^"]+)"', html) == ["S06", "S07", "S08", "S09", "S10"]
     assert "+ 5 earlier Python steps" in visible(html)

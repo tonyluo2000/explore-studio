@@ -51,9 +51,9 @@ def _js_string(source: str, key: str) -> str:
 
 
 def test_s05_remains_published_through_s11():
-    assert _slides_published() == ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11"]
+    assert _slides_published() == ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12"]
     learn_ids = re.findall(r'^\s+id: "(S\d\d)"', _read(LEARN), re.MULTILINE)
-    assert learn_ids == ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11"]
+    assert learn_ids == ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12"]
     assert (WEBSITE / "app" / "students" / "slides" / "s06" / "page.tsx").is_file()
     assert (WEBSITE / "public" / "journey" / "s06" / "hero.webp").is_file()
     slides = _read(SLIDES)

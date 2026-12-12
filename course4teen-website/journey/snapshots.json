@@ -103,12 +103,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:32382576f08b029cadf6dcb3c952c61988f7f1cd89f26d71abf7a47806c6687a",
+      "presentationFingerprint": "sha256:01fe05be429f6c3d5da63a797e6cf1b95eedac28e4a06a17204445a685f872b2",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "0c842405a3b976f419196e5a11b3bcc9f83b02c268222a288238acedbeb547c8",
-        "captureRecipe": "a0b06899a30a00a981293f8c182cbaf85d5306fb345caf6ebd6dcce4d9b2340b",
-        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+        "captureRecipe": "e61b8933a0a49a369c0aa8cd78d8c02b0f91ca5041786ccb5beae61156ee4c78",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
       },
       "sourceRgbSha256": "7aed2bd8fa53ecb851de1370b8338be1712bb410a2ad662a7f05b8e640b3453b",
       "images": {
@@ -128,12 +128,12 @@
         }
       },
       "toolchain": {
-        "python": "3.13.7",
+        "python": "3.12.16",
         "pygame": "2.6.1",
         "sdl": "2.28.4",
         "sdlTtf": "2.20.1",
-        "pillow": "11.2.1",
-        "libwebp": "1.5.0",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S01"
@@ -153,12 +153,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:c9662cfe890098579dc107574313784ada1576ceec051331cb2438f7266dc1da",
+      "presentationFingerprint": "sha256:bc19467ff1f28400900a653bfbaf0cfd264d03f6153ee2c46776eab30937988f",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "b7f6a383052df4755aae18e1691cc5fb345f100a29b2b49f6c581b5c739217d4",
-        "captureRecipe": "d293c3fb28219ea7e910bbec03af67767902c6a2051e5e9c274a81e57647539d",
-        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+        "captureRecipe": "06d28a8d5996bcb2af29822afcca0915bfc4365498013598a70966d60ffd619a",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
       },
       "sourceRgbSha256": "f2a982b92f93ca14d4434de63471ff77c5333cfd1299ade48ceb8b746d394e8b",
       "images": {
@@ -178,12 +178,12 @@
         }
       },
       "toolchain": {
-        "python": "3.13.7",
+        "python": "3.12.16",
         "pygame": "2.6.1",
         "sdl": "2.28.4",
         "sdlTtf": "2.20.1",
-        "pillow": "11.2.1",
-        "libwebp": "1.5.0",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S02"
@@ -211,12 +211,12 @@
         }
       },
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:10b939b8e9de91ca235b2e52d940804cb1142d56047e5e38c5a7c5947c91df77",
+      "presentationFingerprint": "sha256:a02fa2a4fcae9ce7e76982d3a7e4ce708a926cc71e21a40794df50997eb459c7",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "b7f6a383052df4755aae18e1691cc5fb345f100a29b2b49f6c581b5c739217d4",
-        "captureRecipe": "77195ebeb33949592115b89bde50515490bb85d01a07ff0dee7be523343a65fa",
-        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+        "captureRecipe": "7dfc0ca7465fda052455559983bd8b5134657933f858b6055dc43ddae8424591",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
       },
       "sourceRgbSha256": "6700154d9667ddab9e6d5b1878501b12ad0f453ba18e382c57645442c40f8342",
       "images": {
@@ -236,12 +236,12 @@
         }
       },
       "toolchain": {
-        "python": "3.13.7",
+        "python": "3.12.16",
         "pygame": "2.6.1",
         "sdl": "2.28.4",
         "sdlTtf": "2.20.1",
-        "pillow": "11.2.1",
-        "libwebp": "1.5.0",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S02"
@@ -259,12 +259,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:5fe7289afec4c36fb07a70c24abff6f9205629b0b6cf25b4c308aa8010c81850",
+      "presentationFingerprint": "sha256:30b92b6c557ba1dc72995faad76edc68e081f1a696100278f4f0e45246f83946",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "5b4a25fe9cce945da489f7cd80dd9b57d439c3b8ee8c2405d1156435ef385d25",
-        "captureRecipe": "2d6e82afd0edb1b3a054b2bc4cea92b644d7f5748f421cfd2191cdcadc82ac63",
-        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+        "captureRecipe": "552ec46b56a8fcab30015901365f21ef9fdf215447163c26707953714d889e12",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
       },
       "sourceRgbSha256": "8a781048fef91c8e0cf1e52802537d97e3370ae9fbd2cc2203e60d423f3847b5",
       "images": {
@@ -284,12 +284,12 @@
         }
       },
       "toolchain": {
-        "python": "3.13.7",
+        "python": "3.12.16",
         "pygame": "2.6.1",
         "sdl": "2.28.4",
         "sdlTtf": "2.20.1",
-        "pillow": "11.2.1",
-        "libwebp": "1.5.0",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S03"
@@ -307,12 +307,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:34496edc191b3507a929506639a3f6b10d9b3d6df5a3fd388bd6ab4e187f8356",
+      "presentationFingerprint": "sha256:0109c09879f6f17e2c23124aff7db70baa87a441954d0b654d1d47bd9f7380fc",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "5b4a25fe9cce945da489f7cd80dd9b57d439c3b8ee8c2405d1156435ef385d25",
-        "captureRecipe": "9d5e7b7efa55b073c0bdbaa07283ef8d547c30bf385a4b2f783c5235ef8245f6",
-        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+        "captureRecipe": "95bb4b88e64e8116375567ff42362f00f4221a1b69e865d692e96a6c3023e252",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
       },
       "sourceRgbSha256": "64ac64822cfdf68ca7378b182a634479a19eb31343506aa6131fe25a30114b8a",
       "images": {
@@ -332,12 +332,12 @@
         }
       },
       "toolchain": {
-        "python": "3.13.7",
+        "python": "3.12.16",
         "pygame": "2.6.1",
         "sdl": "2.28.4",
         "sdlTtf": "2.20.1",
-        "pillow": "11.2.1",
-        "libwebp": "1.5.0",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S03"
@@ -356,12 +356,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:42c6543f3a2da3f4730e9cf868a8d34c408f4535603e1bc268a0b0f468b3e6d4",
+      "presentationFingerprint": "sha256:eb3553979d4ab00b9a2d40efef1a6c14450994fc6fb5f2b7e5a3425be5c33463",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "4c3f6d5d410b03c1c91aacb7a85bd7a8a1f487e95bf497a55a6b40a70a593e8d",
-        "captureRecipe": "463908b5f02c8ec0045511f864bd355129001a60d8eb70c2510e7acc4c6e205f",
-        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+        "captureRecipe": "ce3f04a9fcfb7301326187a911ff1e8322692ff8ed6dc026bbabe69ad7bf3dc4",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
       },
       "sourceRgbSha256": "e219db32b2c14e9b7492ab26d52d3cf65ade3898471c728693b26642123eca1f",
       "images": {
@@ -381,12 +381,12 @@
         }
       },
       "toolchain": {
-        "python": "3.13.7",
+        "python": "3.12.16",
         "pygame": "2.6.1",
         "sdl": "2.28.4",
         "sdlTtf": "2.20.1",
-        "pillow": "11.2.1",
-        "libwebp": "1.5.0",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S04"
@@ -405,12 +405,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:fd56a91e49c436a3d35cdf7e544d55e122ce170242d8a2ec39aa3cb35f4f65e1",
+      "presentationFingerprint": "sha256:02c7a7cf9ef4f8a595cf5bd1f5e604ecadda1f27780e8f01a1d380b5722fbd3c",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "55644a07677758dfaf3278d35e06f9671ddb833e77eb11f770f3660812f58893",
-        "captureRecipe": "1ef7a196b2521ad3fae91acc3007c5d7fd4013fc5cae0c775d650415f75217e5",
-        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+        "captureRecipe": "be65f38107f58f6e4874ec0f2152e167317bede62bf1d47134eed85e5bec8e18",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
       },
       "sourceRgbSha256": "775bd9da3f37b2c2178f0413b87a5f243bdf01cf7913c3e9e771012ba901dd75",
       "images": {
@@ -430,12 +430,12 @@
         }
       },
       "toolchain": {
-        "python": "3.13.7",
+        "python": "3.12.16",
         "pygame": "2.6.1",
         "sdl": "2.28.4",
         "sdlTtf": "2.20.1",
-        "pillow": "11.2.1",
-        "libwebp": "1.5.0",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S05"
@@ -453,12 +453,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:6662cf86cf011e4dae16d5e44fbff5967843580f6e7e76cd99b156d0a44faa3a",
+      "presentationFingerprint": "sha256:d2444945dbffdc1dfbd4834cbe172dcf3384a16558868c37857e87f68081c515",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "68153f5b4b1e6e707bd45a132742cb0d81a74edc1d2e142d2bda957a6af23cc6",
-        "captureRecipe": "2f0ef03b7aaca995207de336453f73c73596a4eb29bf3e7daf23e9182b89e1b7",
-        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+        "captureRecipe": "1c4bd2f6540d20d323688d56f1ae7031b5e738f5fe130e6d8625fd361bab6b0e",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
       },
       "sourceRgbSha256": "d8d3afcc8de5fc9f7a442c31eaf5c9a4962315ba50ea3d6e3a3f4706a273b10f",
       "images": {
@@ -478,12 +478,12 @@
         }
       },
       "toolchain": {
-        "python": "3.13.7",
+        "python": "3.12.16",
         "pygame": "2.6.1",
         "sdl": "2.28.4",
         "sdlTtf": "2.20.1",
-        "pillow": "11.2.1",
-        "libwebp": "1.5.0",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S06"
@@ -501,12 +501,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:d69b486783adcc0bac7393b48521891cb47e0262e68d97a2ed0eb271d3b52efd",
+      "presentationFingerprint": "sha256:af995156bbb33c893a232c76f7a2bc5366d5a5ffe6c26dc9f704c623a8c24100",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "05c571b5cff2d170ea2176dfd2bc8e9193f9f785e953238db65e8fb06b478f08",
-        "captureRecipe": "9830df985cc8c5976fff0daadd523034e609f30c89717ad34070e63828215e58",
-        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+        "captureRecipe": "83c7717bb8bea026e69c2046f25e77ddde875d8f2b4c68c0359293443489f199",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
       },
       "sourceRgbSha256": "4f842b864fdf7cf5ad0ae66c1c3de27c27592290a31e135662ef9bc57b281d0a",
       "images": {
@@ -526,12 +526,12 @@
         }
       },
       "toolchain": {
-        "python": "3.13.7",
+        "python": "3.12.16",
         "pygame": "2.6.1",
         "sdl": "2.28.4",
         "sdlTtf": "2.20.1",
-        "pillow": "11.2.1",
-        "libwebp": "1.5.0",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S07"
@@ -549,12 +549,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:738697431b27520ae08e79358a5f05b7367c9b7b0578c149cdf21535701939ee",
+      "presentationFingerprint": "sha256:8bcb608d5590a6eaf123b315b38c422f9e09616e6aedd04d2c912170ec4cee93",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "7596f8606f996d7743db097055030ee123a3ef58e4e9a2f05e53293fb4361f72",
-        "captureRecipe": "bc96949a308858c92eb8cd20e277b393b2cb60c04a966844c118eee84ee2fd1a",
-        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+        "captureRecipe": "0746542198e394120a44ac9002a5cb1629e9e0729a22f6946adf2786133b55f8",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
       },
       "sourceRgbSha256": "6a2546cc4d3360fa834287d4826687117472d74f6e061a86d7b80c9716207ab7",
       "images": {
@@ -574,12 +574,12 @@
         }
       },
       "toolchain": {
-        "python": "3.13.7",
+        "python": "3.12.16",
         "pygame": "2.6.1",
         "sdl": "2.28.4",
         "sdlTtf": "2.20.1",
-        "pillow": "11.2.1",
-        "libwebp": "1.5.0",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S08"
@@ -597,12 +597,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:f27100307efd72d8607b2232c906ef1bd440f8c8f9bf5c637ddb6ac0e0ffdef0",
+      "presentationFingerprint": "sha256:10e0754386d8b4f5ac0d49c63b559c408288c6b78a996a6f21782623259af4dd",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "7596f8606f996d7743db097055030ee123a3ef58e4e9a2f05e53293fb4361f72",
-        "captureRecipe": "ed13cc8f29167c3bf72764573a734a87eb6f229bc16858a4449a277ca4503eaa",
-        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+        "captureRecipe": "e8f38bc581fcba49af924c4275776b6e67b8dcbc56a5de32766a16176b32bb26",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
       },
       "sourceRgbSha256": "0c5e71339d93ec6efbad446cc64763d9341d5d68fff14c7435c41fd2b2a54f32",
       "images": {
@@ -622,12 +622,12 @@
         }
       },
       "toolchain": {
-        "python": "3.13.7",
+        "python": "3.12.16",
         "pygame": "2.6.1",
         "sdl": "2.28.4",
         "sdlTtf": "2.20.1",
-        "pillow": "11.2.1",
-        "libwebp": "1.5.0",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S08"
@@ -645,12 +645,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:8aad1d44f958c6d34a818c6be8b89de9c5024cf2034aa680f6730d40dd2b5a85",
+      "presentationFingerprint": "sha256:d2ce7f9b1de10801c8bb0ffc0cc1f5fcb0e97db59c0a03600f9a15c4dd720d6f",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "e61e0d987eef74e72e7d19e16d7f5fb12e0d832ea904030f0229261790c78a4c",
-        "captureRecipe": "4030abc8b611f072735511b2c47b1cd123c5b11f13d695e3c91bb65ee9b26f27",
-        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+        "captureRecipe": "b25a9927e8cd2fc19935d2f2708663f62679c8e3c47086a2d7fe75844cbc2fb4",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
       },
       "sourceRgbSha256": "12f8c433a484c9c577c0900c32c9b1066a0168afa83d07b0036f115a2919c28e",
       "images": {
@@ -670,12 +670,12 @@
         }
       },
       "toolchain": {
-        "python": "3.13.7",
+        "python": "3.12.16",
         "pygame": "2.6.1",
         "sdl": "2.28.4",
         "sdlTtf": "2.20.1",
-        "pillow": "11.2.1",
-        "libwebp": "1.5.0",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S09"
@@ -693,12 +693,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:77b23b3813d279e0700e1e70ecff7f6511d5b3b0954ebd2950d4f41dee4fa32a",
+      "presentationFingerprint": "sha256:5b2fcda8f0115d94ddbbf833e591936dec00a1b61bbcd3040dd9f4437bc34852",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "6367cfe4f8cb3fa69950c7710e000025f3f3bcc055d410ae04752ce1e19a5b41",
-        "captureRecipe": "86c9f0342f4d828d4d9fc79910f91e06c14722ed056b1acf04364dc15022da41",
-        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+        "captureRecipe": "ac95a8182e70cb079648c65313564204a807de2c43f6c5784adc718511f44e7d",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
       },
       "sourceRgbSha256": "4e2aaed440507393cd780bd1c2cf73d76fd79d10dad4301cf9986584e2bb8558",
       "images": {
@@ -718,12 +718,12 @@
         }
       },
       "toolchain": {
-        "python": "3.13.7",
+        "python": "3.12.16",
         "pygame": "2.6.1",
         "sdl": "2.28.4",
         "sdlTtf": "2.20.1",
-        "pillow": "11.2.1",
-        "libwebp": "1.5.0",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S10"
@@ -741,12 +741,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:6a3c9eda33c8e0d3e70e8281e389b16d6ef51d7940275ed1036871eaa1978171",
+      "presentationFingerprint": "sha256:47f34c3550bf4d400ecf9b13d347ebe303e54680bedaa9df44f61ed5c85b1e15",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "6367cfe4f8cb3fa69950c7710e000025f3f3bcc055d410ae04752ce1e19a5b41",
-        "captureRecipe": "e854c9b12ecf6d5709c8965d8ffb08db3f10c83e9d4da2c035987bc2cbe241b4",
-        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+        "captureRecipe": "8e5e7488be84d55e549697c93a8e0d76e13e20fbaccaf93007479a0f058154c8",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
       },
       "sourceRgbSha256": "4c2fb4741fc9d9a52a04ab3897d67d290a343c7a06cbdb64609bff051c0a0a22",
       "images": {
@@ -766,12 +766,12 @@
         }
       },
       "toolchain": {
-        "python": "3.13.7",
+        "python": "3.12.16",
         "pygame": "2.6.1",
         "sdl": "2.28.4",
         "sdlTtf": "2.20.1",
-        "pillow": "11.2.1",
-        "libwebp": "1.5.0",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S10"
@@ -789,12 +789,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:ce4d23b932f26c09187db48fa4b82ebbcb187264cd200a487e5544b4e1e2bdcd",
+      "presentationFingerprint": "sha256:31048bc85f5d371a8e1e72b58fba2d8c328fbbca4802233975cca86d69e0c860",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "6367cfe4f8cb3fa69950c7710e000025f3f3bcc055d410ae04752ce1e19a5b41",
-        "captureRecipe": "961d1fb835087a81991e76a0bd55cc9c54c52b0bb01e5f94e53180ccb456ce98",
-        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+        "captureRecipe": "f4b6ff538efb2df5705c9a553f1728e6c1b97d117670823f7ee7028a605a088a",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
       },
       "sourceRgbSha256": "8c8852b2efcfc906ea1939cebf0f452d7edae09f0bce7c43bb85613feb36c1a4",
       "images": {
@@ -814,12 +814,12 @@
         }
       },
       "toolchain": {
-        "python": "3.13.7",
+        "python": "3.12.16",
         "pygame": "2.6.1",
         "sdl": "2.28.4",
         "sdlTtf": "2.20.1",
-        "pillow": "11.2.1",
-        "libwebp": "1.5.0",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S10"
@@ -837,12 +837,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:e78453b51042471b656150746d4b6cc1097f79800e136b71be06c7f8d3ceebd6",
+      "presentationFingerprint": "sha256:3df4dc2b412b79205774897f6ff41114d9895d3504b8892f45848396560ce176",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "75d8c37338eaba52f91f3e016fcb0475acd9fdc564fe2caa291c8ab0a5e8cbc3",
-        "captureRecipe": "af0f1f5d3954bd19d52843e2b056deafcbf6b825ac9018e2b0f72aa6a76d2682",
-        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+        "captureRecipe": "588c7bebf422b84483203cad592e7b44886b7c24ccfb2a34f40265f18fa8fe98",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
       },
       "sourceRgbSha256": "57a972db935cd5c43e1a46c3de02a55f62aac7df2f54a19841258a5dec941fe0",
       "images": {
@@ -862,12 +862,12 @@
         }
       },
       "toolchain": {
-        "python": "3.13.7",
+        "python": "3.12.16",
         "pygame": "2.6.1",
         "sdl": "2.28.4",
         "sdlTtf": "2.20.1",
-        "pillow": "11.2.1",
-        "libwebp": "1.5.0",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S11"
@@ -885,12 +885,12 @@
       "presentation": "moon-meadow",
       "fixture": null,
       "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
-      "presentationFingerprint": "sha256:919fefba6c292542c8f51a8994e8252b20a40b0cc270b0de0e133dab491fa588",
+      "presentationFingerprint": "sha256:afaef1ed34dc3d26aa228fab6ca2b36c568bdb2c3993b5f502bf57f161f27c2a",
       "fingerprintParts": {
         "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
         "packages": "75d8c37338eaba52f91f3e016fcb0475acd9fdc564fe2caa291c8ab0a5e8cbc3",
-        "captureRecipe": "3e48c5ec53ff573f1e1a3ed9ed469a83b1267589ae5f45b106538b957abdcc1e",
-        "captureImplementation": "586191157a83a9f59b47126508c34e31d429af9fb3865ec74a3089a123b1e2b6"
+        "captureRecipe": "2bb32c604a4fce2efca148377517bfbaf4c8eccec8ab287de83007e665927894",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
       },
       "sourceRgbSha256": "299c219c52e54bf9c86f6eaf4c59515a08e00e28f7fd901dc35c44a3be618aa9",
       "images": {
@@ -910,15 +910,207 @@
         }
       },
       "toolchain": {
-        "python": "3.13.7",
+        "python": "3.12.16",
         "pygame": "2.6.1",
         "sdl": "2.28.4",
         "sdlTtf": "2.20.1",
-        "pillow": "11.2.1",
-        "libwebp": "1.5.0",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
         "platform": "darwin-arm64"
       },
       "captureCommand": "python scripts/capture_journey_snapshots.py --session S11"
+    },
+    {
+      "session": "S12",
+      "moment": "S12_RESCUE_COMPLETE",
+      "kind": "HERO",
+      "missionId": "open-with-either-switch",
+      "packages": [
+        "examples/explorer-packages/nova-character",
+        "lessons/sessions/s12/student/explorer-package"
+      ],
+      "player": "nova-character:nova",
+      "presentation": "moon-meadow",
+      "fixture": null,
+      "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
+      "presentationFingerprint": "sha256:2030081a39658b84cdecb0d501248d499bfc2cde2bf54a6f1ba7a020c4525624",
+      "fingerprintParts": {
+        "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
+        "packages": "19c3b4a4a9ec871c1480b8721820f6d94b2ea1b295ff8e3d54d0dedf58572564",
+        "captureRecipe": "76428c540e0a61dc6c4690d0dfe96c72394d3aafdca5191b33dc203a3455ac6f",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
+      },
+      "sourceRgbSha256": "c1e31ae40af205ed2f2fd3701812f54fd43f374183478ceeb5c434e24344c0e3",
+      "images": {
+        "960": {
+          "src": "/journey/s12/hero.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 99796,
+          "sha256": "e7f99d9b41060835c46b7c64612018d394d00047ea5d528d83bab0791334f59c"
+        },
+        "480": {
+          "src": "/journey/s12/hero-480.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 37426,
+          "sha256": "6becd7043b445973a83c236a99fae280531718bad52dea12b29878b30e37c0e8"
+        }
+      },
+      "toolchain": {
+        "python": "3.12.16",
+        "pygame": "2.6.1",
+        "sdl": "2.28.4",
+        "sdlTtf": "2.20.1",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
+        "platform": "darwin-arm64"
+      },
+      "captureCommand": "python scripts/capture_journey_snapshots.py --session S12"
+    },
+    {
+      "session": "S12",
+      "moment": "S12_BOTH_OFF",
+      "kind": "LEARNING_MOMENT",
+      "missionId": "open-with-either-switch",
+      "packages": [
+        "examples/explorer-packages/nova-character",
+        "lessons/sessions/s12/student/explorer-package"
+      ],
+      "player": "nova-character:nova",
+      "presentation": "moon-meadow",
+      "fixture": null,
+      "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
+      "presentationFingerprint": "sha256:fefe4b428f7979d894d60b0db44688625e42c7e56de1636f756690a5b39858fd",
+      "fingerprintParts": {
+        "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
+        "packages": "19c3b4a4a9ec871c1480b8721820f6d94b2ea1b295ff8e3d54d0dedf58572564",
+        "captureRecipe": "8ba50f7b1536d0ff401be9a5a3b43852ab3c60800909fa3fb1abcffd0d3d5aa3",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
+      },
+      "sourceRgbSha256": "e4631153185c622b5adebe3f8927b40a89f3eff18df0e43bd2b7b0e3255c0443",
+      "images": {
+        "960": {
+          "src": "/journey/s12/both-off.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 94420,
+          "sha256": "c91507e9ee62e1a07448c13e0a70a691bffa541d9c6169333219238f28dc828b"
+        },
+        "480": {
+          "src": "/journey/s12/both-off-480.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 34672,
+          "sha256": "550be9d80d8550675f5da6f53f55d87c7626b6b5bb0c7d03cebb3de2ed15d335"
+        }
+      },
+      "toolchain": {
+        "python": "3.12.16",
+        "pygame": "2.6.1",
+        "sdl": "2.28.4",
+        "sdlTtf": "2.20.1",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
+        "platform": "darwin-arm64"
+      },
+      "captureCommand": "python scripts/capture_journey_snapshots.py --session S12"
+    },
+    {
+      "session": "S12",
+      "moment": "S12_RIVER_ONLY",
+      "kind": "LEARNING_MOMENT",
+      "missionId": "open-with-either-switch",
+      "packages": [
+        "examples/explorer-packages/nova-character",
+        "lessons/sessions/s12/student/explorer-package"
+      ],
+      "player": "nova-character:nova",
+      "presentation": "moon-meadow",
+      "fixture": null,
+      "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
+      "presentationFingerprint": "sha256:82136204d419d41e9529c7771b3e3ff08f76390bd929ac9134f34ff75e2f029f",
+      "fingerprintParts": {
+        "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
+        "packages": "19c3b4a4a9ec871c1480b8721820f6d94b2ea1b295ff8e3d54d0dedf58572564",
+        "captureRecipe": "4f28bfd7d989b8c255d9d5fe71b51ffad7ba4c19fb3b8d77c92838000c6b9715",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
+      },
+      "sourceRgbSha256": "c8950619e08e41cc48f9500a1960f94f7882a59e6893850d4ee7ca357f91e8a9",
+      "images": {
+        "960": {
+          "src": "/journey/s12/river-only.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 93656,
+          "sha256": "e6f7fafd9bf4b7d53c081bdd03851ca46e4a3991e8cb3bef495e214100ed30e9"
+        },
+        "480": {
+          "src": "/journey/s12/river-only-480.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 34432,
+          "sha256": "2fd3eec8bf6b6564df9aa4844a796b2f8e7222030ea6526575e815b605c19524"
+        }
+      },
+      "toolchain": {
+        "python": "3.12.16",
+        "pygame": "2.6.1",
+        "sdl": "2.28.4",
+        "sdlTtf": "2.20.1",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
+        "platform": "darwin-arm64"
+      },
+      "captureCommand": "python scripts/capture_journey_snapshots.py --session S12"
+    },
+    {
+      "session": "S12",
+      "moment": "S12_HILL_ONLY",
+      "kind": "LEARNING_MOMENT",
+      "missionId": "open-with-either-switch",
+      "packages": [
+        "examples/explorer-packages/nova-character",
+        "lessons/sessions/s12/student/explorer-package"
+      ],
+      "player": "nova-character:nova",
+      "presentation": "moon-meadow",
+      "fixture": null,
+      "runtimeCommit": "a01c8a6f6ac88057f764215963f34e4b7c107cde",
+      "presentationFingerprint": "sha256:a6e9315a8466eba72a74d5fadac8e6cfcfbe47bf7ad375ab0336611295de4582",
+      "fingerprintParts": {
+        "runtime": "8af01d0aabe3d9b9fb7e55c9aae4bf2dc02f50e183695fdf55a7271518b2666e",
+        "packages": "19c3b4a4a9ec871c1480b8721820f6d94b2ea1b295ff8e3d54d0dedf58572564",
+        "captureRecipe": "36208b3127a8c4ee9fe8212088a81eb6f60201e363405a1d0dca1aebd5c59e82",
+        "captureImplementation": "75a7837cc1d6bfecf8665449f8651fded906eabe69e5c1f7e872a1ef5f35c87f"
+      },
+      "sourceRgbSha256": "254491bef518803e4a5dd6d4610d0eeef570d3533672d7692ec45acd16351b13",
+      "images": {
+        "960": {
+          "src": "/journey/s12/hill-only.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 94596,
+          "sha256": "ac2d36743e9c2d26455bc42ff75c64adc702991846f3e43ecdb53f9e454077b5"
+        },
+        "480": {
+          "src": "/journey/s12/hill-only-480.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 34788,
+          "sha256": "11f1dfea8ec8000ce55ab871b2613d10fdae86505dc185dc29ade3f3a9a53a43"
+        }
+      },
+      "toolchain": {
+        "python": "3.12.16",
+        "pygame": "2.6.1",
+        "sdl": "2.28.4",
+        "sdlTtf": "2.20.1",
+        "pillow": "13.0.0",
+        "libwebp": "1.6.0",
+        "platform": "darwin-arm64"
+      },
+      "captureCommand": "python scripts/capture_journey_snapshots.py --session S12"
     }
   ]
 }
