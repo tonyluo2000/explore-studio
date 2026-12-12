@@ -27,7 +27,9 @@ def _canonical_card_line() -> str:
 
 def test_s10_remains_published_after_s11():
     assert published_sessions() == tuple(f"S{i:02}" for i in range(1, 12))
-    published = re.search(r"export const sessionsWithSlides[^=]*= \[([^\]]*)\]", CALENDAR.read_text()).group(1)
+    published = re.search(
+        r"export const sessionsWithSlides[^=]*= \[([^\]]*)\]", CALENDAR.read_text()
+    ).group(1)
     assert re.findall(r'"(S\d\d)"', published) == [
         f"S{i:02}" for i in range(1, 12)
     ]
@@ -118,7 +120,10 @@ def test_s10_explorer_journey_and_real_snapshot_remain_published():
 
 
 def test_s11_detail_is_absent_from_s10_public_material():
-    public = SLIDES.read_text() + LEARN.read_text().split('id: "S10",', 1)[1].split('id: "S11",', 1)[0]
+    public = (
+        SLIDES.read_text()
+        + LEARN.read_text().split('id: "S10",', 1)[1].split('id: "S11",', 1)[0]
+    )
     for forbidden in ("Boolean AND", "truth table", "two Boolean parameters"):
         assert forbidden not in public
     assert "S11 · Require Both Keys · Sat, Dec 12, 2026" in SLIDES.read_text()

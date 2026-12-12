@@ -50,16 +50,33 @@ def test_s11_uses_the_shared_publication_boundary():
 def test_and_truth_table_and_first_only_bug_are_executable():
     learn = (WEB / "lib/learn.ts").read_text().split('id: "S11",', 1)[1]
     code = re.search(r"code: `([^`]*)`", learn).group(1)
-    result = subprocess.run([sys.executable, "-c", code], text=True, capture_output=True, check=True)
+    result = subprocess.run(
+        [sys.executable, "-c", code],
+        text=True, capture_output=True, check=True,
+    )
     assert result.stdout == "False\nFalse\nFalse\nTrue\n"
     namespace = {}
     exec(code.split("print(", 1)[0], namespace)
     both_keys = namespace["both_keys"]
-    for a, b, expected in [(False, False, False), (False, True, False), (True, False, False), (True, True, True)]:
+    for a, b, expected in [
+        (False, False, False),
+        (False, True, False),
+        (True, False, False),
+        (True, True, True),
+    ]:
         assert both_keys(a, b) is expected
-    broken = subprocess.run([sys.executable, "-c", code.replace('return first_on and second_on', 'return first_on')], text=True, capture_output=True, check=True)
+    broken = subprocess.run(
+        [sys.executable, "-c", code.replace('return first_on and second_on', 'return first_on')],
+        text=True, capture_output=True, check=True,
+    )
     assert broken.stdout == "False\nFalse\nTrue\nTrue\n"
-    for term in ('both response branches', 'never imports or executes student Python', 'Every launch starts fresh', 'return first_on', 'truth table'):
+    for term in (
+        'both response branches',
+        'never imports or executes student Python',
+        'Every launch starts fresh',
+        'return first_on',
+        'truth table',
+    ):
         assert term in learn
 
 
@@ -108,7 +125,10 @@ def test_s11_has_real_hero_and_fallback_snapshot_evidence():
 def test_exported_slides_acceptance_and_s12_details_never_ship():
     out = ROOT / os.environ['JOURNEY_SITE_OUT']
     index = (out / 'students/slides/index.html').read_text()
-    for sid, title, place in [('s10', 'Check the Boundary', 'Weather Reader'), ('s11', 'Require Both Keys', 'Twin Star Vault')]:
+    for sid, title, place in [
+        ('s10', 'Check the Boundary', 'Weather Reader'),
+        ('s11', 'Require Both Keys', 'Twin Star Vault'),
+    ]:
         row = next(row for row in index.split('</li>') if f'href="/students/slides/{sid}/"' in row)
         assert title in visible(row)
         assert f'{place} · Moonlit Ridge' in visible(row)

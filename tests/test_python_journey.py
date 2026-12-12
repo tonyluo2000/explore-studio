@@ -36,7 +36,9 @@ TOPICS = [
 
 def source_steps() -> dict:
     source = DATA.read_text()
-    payload = source.split("const pythonJourneySteps: Record<string, PythonJourneyStep> = ", 1)[1].split(";", 1)[0]
+    payload = source.split(
+        "const pythonJourneySteps: Record<string, PythonJourneyStep> = ", 1
+    )[1].split(";", 1)[0]
 
     def unique_keys(pairs):
         result = {}
