@@ -99,8 +99,12 @@ def test_all_30_canonical_steps_exist_once_and_have_objectives():
         assert step["capability"].strip()
         assert step["concepts"] and all(concept.strip() for concept in step["concepts"])
     assert steps["S01"]["capability"] == "Record observations as text and print them."
-    assert steps["S06"]["capability"] == "Model structured records and process a collection with one loop."
-    assert {"dictionaries", "for loop", "list of dictionaries", "KeyError"} <= set(steps["S06"]["concepts"])
+    assert steps["S06"]["capability"] == (
+        "Model structured records and process a collection with one loop."
+    )
+    assert {"dictionaries", "for loop", "list of dictionaries", "KeyError"} <= set(
+        steps["S06"]["concepts"]
+    )
 
 
 def test_published_steps_follow_sessions_with_slides(rendered):

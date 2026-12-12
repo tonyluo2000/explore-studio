@@ -37,7 +37,9 @@ def test_s11_uses_the_shared_publication_boundary():
         'Displaying both branches completes M10',
     ):
         assert term in slides
-    assert slides.index('heading: "Predict before running"') < slides.index('heading: "Repair with AND"')
+    assert slides.index('heading: "Predict before running"') < slides.index(
+        'heading: "Repair with AND"'
+    )
     command = canonical_command("S11")
     assert command.mission_id == "require-all-switches-on"
     assert command.player == "nova-character:nova"
