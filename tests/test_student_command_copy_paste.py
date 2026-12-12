@@ -74,7 +74,9 @@ def trail_command_problems(start: int, lines: list[str]) -> list[str]:
             problems.append(f"line {number}: Trail command line is missing its trailing backslash")
         command_indent = None
     if command_indent is not None:
-        problems.append(f"line {start + len(lines) - 1}: Trail command ends with a dangling backslash")
+        problems.append(
+            f"line {start + len(lines) - 1}: Trail command ends with a dangling backslash"
+        )
     return problems
 
 
@@ -166,7 +168,10 @@ def test_windows_guide_recognizes_a_split_trail_command() -> None:
 
 def test_only_the_real_computer_check_name_is_used() -> None:
     tracked = subprocess.run(
-        ["git", "grep", "-l", "check-my-setup", "--", ".", f":!{Path(__file__).relative_to(PROJECT_ROOT)}"],
+        [
+            "git", "grep", "-l", "check-my-setup", "--", ".",
+            f":!{Path(__file__).relative_to(PROJECT_ROOT)}",
+        ],
         cwd=PROJECT_ROOT,
         capture_output=True,
         text=True,

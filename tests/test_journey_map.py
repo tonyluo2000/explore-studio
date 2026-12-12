@@ -692,7 +692,8 @@ PATH_MUTATIONS = {
     ),
     "revealed-bearing-to-hint": (
         _revealed_bearing_to_hint,
-        "bearing bearing-clearing-guide is revealed in S03, but its end moonlit-guide is only hinted",
+        "bearing bearing-clearing-guide is revealed in S03, "
+        "but its end moonlit-guide is only hinted",
     ),
     "unanchored-line": (
         _line_between_hints,
@@ -1005,7 +1006,7 @@ def test_svg_id_namespace_is_injective_over_instances() -> None:
     pairs = [[instance, hint] for instance in instances for hint in hints]
     namespaces = probe(namespaces=pairs)["namespaces"]
     by_namespace: dict[str, set[str]] = {}
-    for (instance, _), namespace in zip(pairs, namespaces):
+    for (instance, _), namespace in zip(pairs, namespaces, strict=False):
         assert SAFE_SVG_ID.fullmatch(namespace), namespace
         by_namespace.setdefault(namespace, set()).add(instance)
     assert all(len(owners) == 1 for owners in by_namespace.values()), by_namespace
@@ -1334,7 +1335,15 @@ def test_rendered_s06_card_keeps_its_historical_focus():
 
 
 @needs_node
-@pytest.mark.parametrize('sid,place', [('S06', 'Garden Markers'), ('S07', 'Sky Lantern'), ('S08', 'Cloud Gate'), ('S09', 'Storm Engine')])
+@pytest.mark.parametrize(
+    'sid,place',
+    [
+        ('S06', 'Garden Markers'),
+        ('S07', 'Sky Lantern'),
+        ('S08', 'Cloud Gate'),
+        ('S09', 'Storm Engine'),
+    ],
+)
 def test_s10_publication_keeps_each_historical_map_frozen(sid, place):
     result = probe(render=[{'through': sid}])
     assert f'Current stop: {place}.' in result['rendered']
@@ -1342,7 +1351,15 @@ def test_s10_publication_keeps_each_historical_map_frozen(sid, place):
 
 
 @needs_site
-@pytest.mark.parametrize('sid,place', [('s06', 'Garden Markers'), ('s07', 'Sky Lantern'), ('s08', 'Cloud Gate'), ('s09', 'Storm Engine')])
+@pytest.mark.parametrize(
+    'sid,place',
+    [
+        ('s06', 'Garden Markers'),
+        ('s07', 'Sky Lantern'),
+        ('s08', 'Cloud Gate'),
+        ('s09', 'Storm Engine'),
+    ],
+)
 def test_s10_publication_keeps_historical_cards_session_local(sid, place):
     html = _html('students/journey')
     card = html.split(f'id="stop-{sid}"', 1)[1].split('</li>', 1)[0]
