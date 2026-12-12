@@ -147,6 +147,15 @@
           "state": "revealed"
         }
       ]
+    },
+    {
+      "id": "storm-rescue-signals",
+      "name": "Storm Rescue Signals",
+      "region": "moonlit-ridge",
+      "icon": "signals",
+      "x": 262,
+      "y": 224,
+      "reveal": [{ "from": "S12", "state": "revealed" }]
     }
   ],
   "paths": [
@@ -239,6 +248,14 @@
           "state": "revealed"
         }
       ]
+    },
+    {
+      "id": "trail-vault-rescue",
+      "kind": "trail",
+      "from": "twin-star-vault",
+      "to": "storm-rescue-signals",
+      "d": "M136 265C177 265 188 226 234 225",
+      "reveal": [{ "from": "S12", "state": "revealed" }]
     }
   ],
   "frontier": {
@@ -343,6 +360,15 @@
       "story": "Beyond a gate hidden in the sky, the Vault Keeper needs both keys at Twin Star Vault.",
       "snapshot": "S11_VAULT_OPEN",
       "snapshotAlt": "The actual S11 Moon Meadow Trail: both celestial keys glow and the Vault Keeper opens Twin Star Vault. Responses 2 / 2 and mission complete show both branches were heard."
+    },
+    {
+      "session": "S12",
+      "kind": "reveal",
+      "landmark": "storm-rescue-signals",
+      "headline": "landmark",
+      "story": "Beyond a gate hidden in the sky, either rescue beacon guides the pilot to safety.",
+      "snapshot": "S12_RESCUE_COMPLETE",
+      "snapshotAlt": "In the S12 Trail, the Hill Signal glows and the Rescue Pilot confirms a safe route. The HUD shows Responses 3 / 3 and mission complete after all three required cases."
     }
   ]
 }

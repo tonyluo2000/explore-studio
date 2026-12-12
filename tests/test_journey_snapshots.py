@@ -99,7 +99,7 @@ def test_row_matches_its_task_card_command(row) -> None:  # type: ignore[no-unty
 
 
 @pytest.mark.parametrize("row", SESSIONS, ids=lambda row: row.session)
-def test_row_has_one_hero_and_at_most_two_optional_moments(row) -> None:  # type: ignore[no-untyped-def]
+def test_row_has_one_hero_and_bounded_optional_moments(row) -> None:  # type: ignore[no-untyped-def]
     kinds = [moment.kind for moment in row.moments]
     assert kinds.count(HERO) == 1 and kinds[0] == HERO
     assert len(kinds) - 1 <= MAX_OPTIONAL
@@ -361,6 +361,7 @@ def test_s01_row_states_the_moon_meadow_arrival_contract() -> None:
         *journey.S10_ENTITIES,
         *journey.S11_KEYS,
         journey.S11_KEEPER,
+        *journey.S12_ENTITIES,
     }
     assert [moment.kind for moment in S01.moments] == [HERO]
     # The world, not completion: no prompt, nothing visited, not complete.
@@ -396,7 +397,7 @@ def test_harness_refuses_deferred_and_unpublished_sessions(
     with pytest.raises(CaptureError, match="S01 is deferred"):
         publish(["S01"])
     with pytest.raises(CaptureError, match="not published"):
-        publish(["S12"])
+        publish(["S13"])
 
 
 # ---------------------------------------------------------------------------
@@ -448,6 +449,12 @@ def test_published_snapshot_set_is_the_reviewed_one() -> None:
             ("COMPLETE", "S10_EXACT_GOAL"),
         ],
         "S11": [(HERO, "S11_VAULT_OPEN"), ("LEARNING_MOMENT", "S11_VAULT_LOCKED")],
+        "S12": [
+            (HERO, "S12_RESCUE_COMPLETE"),
+            ("LEARNING_MOMENT", "S12_BOTH_OFF"),
+            ("LEARNING_MOMENT", "S12_RIVER_ONLY"),
+            ("LEARNING_MOMENT", "S12_HILL_ONLY"),
+        ],
     }
 
 

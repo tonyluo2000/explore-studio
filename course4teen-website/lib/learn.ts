@@ -862,6 +862,58 @@ True`,
       "Record your original prediction, actual result, tested revision, and why the check protects the rule. Explain accepted code in your own words.",
     ],
   },
+  {
+    id: "S12",
+    concepts: [
+      { term: "Boolean OR", meaning: "or is True when at least one input is True. Both False is the only failing row." },
+      { term: "two Boolean parameters", meaning: "river_on and hill_on receive the two beacon states independently." },
+      { term: "truth table", meaning: "All four input pairs show where the S12 OR rule agrees with and differs from S11 AND." },
+    ],
+    code: `def either_signal(river_on, hill_on):
+    return river_on or hill_on
+
+
+print(either_signal(False, False))
+print(either_signal(False, True))
+print(either_signal(True, False))
+print(either_signal(True, True))`,
+    runCommand: "python lessons/sessions/s12/student/starter.py",
+    output: `False
+True
+True
+True`,
+    meanings: [
+      { term: "def either_signal(river_on, hill_on):", meaning: "Defines a function with one Boolean parameter per rescue signal." },
+      { term: "return river_on or hill_on", meaning: "Returns True if the river signal, the hill signal, or both are on." },
+      { term: "either_signal(False, False)", meaning: "Both off returns False, the same as S11 AND." },
+      { term: "either_signal(False, True)", meaning: "Hill-only returns True. S11 AND returned False." },
+      { term: "either_signal(True, False)", meaning: "River-only returns True. S11 AND returned False." },
+      { term: "either_signal(True, True)", meaning: "Both on returns True, the same as S11 AND." },
+    ],
+    why: [
+      "Predict all four outputs and mark each row same or different against S11 before running the starter or opening AI help.",
+      "Local Python models the rule. Validated declarative YAML drives the pilot’s responses in Trail. Trail owns the live signal states and never runs student Python.",
+      "Storm Rescue Signals is a fresh package. Both signals start off and no state carries over from S11.",
+      "M11 · Either Switch Opens It (open-with-either-switch) requires hearing the Rescue Pilot with both-off, river-only, and hill-only. Both-on is optional comparison evidence.",
+    ],
+    debugged: {
+      broken: "return river_on and hill_on",
+      error: "Example mismatch from the deliberately copied S11 AND rule. For river-only, OR predicts True and the starter prints False.",
+      explanation: "Before editing, choose one one-signal row and record the predicted and observed values. Replace only and with or, rerun all four pairs, and explain why the other one-signal row also changes.",
+      fixed: "return river_on or hill_on",
+    },
+    keyWords: [
+      { term: "Boolean", meaning: "One of two values, True or False." },
+      { term: "or", meaning: "Accepts at least one True condition." },
+      { term: "parameter", meaning: "A named input to a function." },
+      { term: "truth table", meaning: "All input combinations and their expected results." },
+    ],
+    tryIt: [
+      "Write all four OR predictions beside the S11 AND results. Run the starter and record one mismatch before repairing the operator.",
+      "Validate and launch the task-card Trail. Record the no-signal response with both off, then the safe-route response separately with river-only and hill-only. If time permits, compare both-on.",
+      "Record your original prediction, actual result, tested revision, and why the check protects the rule. Explain the change in your own words.",
+    ],
+  },
 ];
 
 export const sessionsWithNotes = learnSessions.map((session) => session.id);
